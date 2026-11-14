@@ -4,6 +4,11 @@ body_class: post
 ---
 <h1>{{ page.title | escape }}</h1>
 <p class="post-meta"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%b %-d, %Y' }}</time></p>
+{% if page.tags.size > 0 %}
+<ul class="post-tags" aria-label="Tags">
+  {% for tag in page.tags %}<li>{{ tag | escape }}</li>{% endfor %}
+</ul>
+{% endif %}
 <article>{{ content }}</article>
 <hr>
 <p><a href="{{ '/blog/' | relative_url }}">Back to writing</a></p>
