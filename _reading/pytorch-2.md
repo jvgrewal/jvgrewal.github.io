@@ -44,6 +44,10 @@ A frame holds a function call's execution state. PEP 523 introduced CPython's fr
 5. Generate replacement bytecode.
 6. Cache and execute it.
 
+![Figure 1: TorchDynamo frame evaluation, graph capture, compilation, and caching.](/assets/pytorch-2/figure-1-dynamo-overview.png)
+
+*Figure 1 from [PyTorch 2, Ansel et al. (2024)](https://docs.pytorch.org/assets/pytorch2-2.pdf).*
+
 Guards check whether the assumptions used to compile a function still hold so Dynamo can reuse the compiled version. Symbolic evaluation is how Dynamo follows Python bytecode while building a graph of tensor operations. It models what instructions do using tracked representations of values. Dynamo models the Python structures surrounding tensors so it can extract tensor computation while preserving intended program behavior.
 
 TorchDynamo inlines function calls to capture larger graphs, rolling back and inserting a graph break if analysis fails. It specializes branches and unrolls loops when their behavior can be determined during analysis, using guards to ensure those assumptions remain valid. Branches that depend on tensor values run in Python through graph breaks. Dynamo also tracks variables captured by closures, optimizing away closures used entirely within the captured region and reconstructing those that escape it to preserve their behavior.
