@@ -58,6 +58,8 @@ p { margin: 0 0 18px; }
 .home-bio > p { margin: 10px 0 0; }
 .home-bio > figure { max-width: 512px; margin: 14px 0; }
 .home-bio img { display: block; width: 100%; }
+.home-bio figcaption { margin-top: 5px; }
+.home-bio figcaption a { color: inherit; }
 .profile-links { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 18px; margin-top: 24px; }
 .profile-links a { padding: 4px 0; color: var(--muted); font-size: 13px; text-decoration: none; }
 .profile-links a:hover, .profile-links a:focus-visible { color: var(--ink); text-decoration: underline; }
