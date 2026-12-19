@@ -3,7 +3,6 @@
   "unit": "ms",
   "metric": "Median time",
   "table_precision": 5,
-  "direction": "lower",
   "precision": 3,
   "series": [
     "Noncausal",
