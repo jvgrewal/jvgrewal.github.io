@@ -60,4 +60,4 @@ Horizontal paper browsing snaps to the nearest centered paper after scrolling se
 
 Held arrow navigation is paced to the cover transition and stops at the ends; releasing cancels automatic repeats. A short fixed position track shows the selected index in the full paper list, follows horizontal scroll progress, and hides for a single entry. It is separate from the centered cover.
 
-Home profile links are text-only, set in 13px type like the navigation. They use the muted system-theme color, with 18px between links and 24px above the row.
+On Home, clicking “Josh!” expands a short bio and an ISEF photo. The text-only GitHub and Google Scholar links sit below the introduction in the same muted 13px type as the navigation.
