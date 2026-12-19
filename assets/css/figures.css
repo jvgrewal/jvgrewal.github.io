@@ -1,0 +1,149 @@
+/* Opt-in paper figures and benchmarks. Keep the reading column and code-block wash. */
+article { counter-reset: article-figure; }
+.article-figure {
+  counter-increment: article-figure;
+  margin: 26px 0;
+  scroll-margin-top: 12px;
+  break-inside: avoid;
+}
+.article-figure figcaption { margin-top: 10px; text-wrap: pretty; font-size: 13px; line-height: 1.55; }
+.article-figure figcaption strong { color: var(--ink); font-weight: 550; margin-right: 3px; }
+.article-figure figcaption a { color: inherit; text-underline-offset: 2px; }
+.figure-index::after { content: counter(article-figure); }
+.figure-image { display: block; padding: 16px; background: var(--wash); cursor: zoom-in; }
+.figure-image img { display: block; margin: auto; height: auto; }
+
+.benchmark {
+  --grid: #d8d8dc;
+  --neutral: #c8cbd3;
+  --stripe: #969dab;
+  --blue: #5068d8;
+  --teal: #28877d;
+  --ochre: #b77536;
+  padding: 20px;
+  font-size: 12px;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+  background: var(--wash);
+}
+@media screen and (prefers-color-scheme: dark) {
+  .benchmark {
+    --grid: #303035;
+    --neutral: #505159;
+    --stripe: #838592;
+    --blue: #91a3ff;
+    --teal: #64bbaf;
+    --ochre: #efae74;
+  }
+}
+.benchmark-header, .benchmark-legend, .benchmark-legend span {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.benchmark-header { justify-content: space-between; gap: 12px; }
+.benchmark-header strong { font-size: 16px; font-weight: 550; letter-spacing: -.015em; }
+.benchmark-unit, .benchmark-label { color: var(--muted); margin-top: 3px; }
+.benchmark-picker { position: relative; max-width: 100%; min-width: 0; }
+.benchmark-picker::after {
+  content: ''; position: absolute; pointer-events: none;
+  right: 12px; top: 50%; width: 6px; height: 6px;
+  border: solid var(--muted); border-width: 0 1.5px 1.5px 0;
+  transform: translate(-22%, -50%) rotate(-45deg);
+}
+.benchmark-picker:has(select:open)::after {
+  transform: translate(0, -72%) rotate(45deg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .benchmark-picker::after { transition: transform 140ms ease-out; }
+}
+.benchmark select {
+  display: block; appearance: none; max-width: 100%; min-width: 0;
+  padding: 6px 32px 6px 11px;
+  background: var(--paper); color: var(--ink);
+  border: 1px solid var(--grid); border-radius: 5px;
+  font: inherit; cursor: pointer;
+}
+.benchmark select:focus { outline: none; }
+.benchmark select:focus-visible:not([data-pointer]) {
+  outline: 2px solid var(--blue); outline-offset: 2px;
+}
+.benchmark-case { container: plot / inline-size; display: flow-root; }
+.benchmark-case[hidden] { display: none; }
+.benchmark-wide { --wide: true; }
+.benchmark-case + .benchmark-case:not([hidden]) { margin-top: 18px; }
+.benchmark.has-picker .benchmark-case { margin-top: 0; }
+.benchmark.has-picker .benchmark-case .benchmark-label { display: none; }
+.benchmark-plot {
+  display: flex; position: relative;
+  height: 208px; margin: 40px 0 54px 38px;
+  font-size: 12px;
+}
+.benchmark-axis, .benchmark-axis > span { position: absolute; inset: 0; }
+.benchmark-axis > span { top: auto; bottom: var(--tick); border-top: 1px dashed var(--grid); }
+.benchmark-axis > span:first-child { border-top-style: solid; }
+.benchmark-axis > span > span {
+  position: absolute; right: calc(100% + 10px);
+  color: var(--muted); transform: translateY(-50%); font-size: 11px;
+}
+.benchmark-group { flex: 1; position: relative; min-width: 0; }
+.benchmark-name { position: absolute; top: calc(100% + 10px); width: 100%; text-align: center; }
+.benchmark-bars {
+  display: flex; justify-content: center; align-items: end;
+  gap: 5px; padding: 0 7%; height: 100%;
+}
+.benchmark-bar {
+  position: relative; flex: 1; max-width: 39px; height: var(--size);
+  border-radius: 3px 3px 0 0;
+}
+.benchmark-bar > span {
+  position: absolute; bottom: calc(100% + 5px); left: 50%;
+  transform: translateX(-50%); font-size: 11px; font-weight: 500; white-space: nowrap;
+  padding: 0 2px; background: var(--wash);
+}
+.benchmark .series-1 {
+  background: repeating-linear-gradient(135deg, var(--stripe) 0 1px, transparent 1px 4px), var(--neutral);
+}
+.benchmark .series-2, .benchmark-bar:only-child, .benchmark-legend span:only-child i { background: var(--blue); }
+.benchmark .series-3 { background: var(--teal); }
+.benchmark .series-4 { background: var(--ochre); }
+.benchmark-legend { float: left; gap: 5px 16px; max-width: calc(100% - 90px); }
+.benchmark-legend span { gap: 6px; }
+.benchmark-legend i { display: inline-block; width: 11px; height: 11px; border-radius: 2px; }
+.benchmark-data { padding: 0; margin: 0; font-size: inherit; }
+.benchmark-data summary { width: fit-content; margin-left: auto; color: var(--muted); }
+.benchmark-data summary:hover { color: var(--ink); }
+.benchmark-data table { clear: both; margin: 14px 0 0; font-size: 12px; }
+.benchmark-data caption { text-align: left; color: var(--muted); padding: 10px 0; }
+.benchmark-data th, .benchmark-data td { width: 1%; min-width: 75px; padding: 8px 4px; text-align: right; }
+.benchmark-data th { font-weight: 500; }
+.benchmark-data th:first-child { text-align: left; padding-left: 0; }
+.benchmark-data td { white-space: nowrap; }
+.benchmark-data small { display: block; color: var(--muted); font-size: 11px; white-space: nowrap; }
+
+/* When labels run out of room, use paired horizontal bars and direct values. */
+@container plot (max-width: 490px) or style(--wide: true) {
+  .benchmark-plot {
+    display: block; height: auto; margin: 22px 0;
+  }
+  .benchmark-axis { display: none; }
+  .benchmark-group + .benchmark-group { margin-top: 14px; }
+  .benchmark-name { position: static; text-align: left; margin-bottom: 6px; }
+  .benchmark-bars { display: grid; grid-template-columns: 100%; height: auto; gap: 4px; padding: 0 48px 0 0; }
+  .benchmark-bar { height: 14px; width: var(--size); max-width: none; border-radius: 0 2px 2px 0; }
+  .benchmark-bar > span { left: calc(100% + 7px); bottom: 50%; transform: translateY(50%); }
+  .benchmark-legend { gap: 5px 11px; }
+  .benchmark-data th { min-width: 64px; }
+}
+@container plot (max-width: 260px) {
+  .benchmark-legend { float: none; max-width: 100%; }
+  .benchmark-data summary { margin: 10px 0 0; }
+}
+@media (max-width: 600px) {
+  .benchmark, .figure-image { padding: 16px; }
+}
+@media print {
+  .benchmark { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .benchmark-picker, .benchmark-data { display: none !important; }
+  .benchmark .benchmark-label { display: block !important; }
+}

@@ -1,0 +1,62 @@
+{% assign chart = include.chart %}
+{% assign digits = chart.precision | default: 2 %}
+{% assign table_digits = chart.table_precision | default: digits %}
+<div class="benchmark" data-benchmark>
+  <div class="benchmark-header">
+    <div>
+      <strong>{{ chart.title | escape }}</strong>
+      <div class="benchmark-unit">{% if chart.metric %}{{ chart.metric | escape }} ({{ chart.unit | escape }}){% else %}{{ chart.unit | escape }}{% endif %}{% if chart.direction %} · {{ chart.direction | capitalize | escape }} is better{% endif %}</div>
+    </div>
+    {% if chart.cases.size > 1 %}
+    <div class="benchmark-picker" hidden>
+      <select aria-label="Configuration for {{ chart.title | escape }}">
+        {% for sample in chart.cases %}<option>{{ sample.label | escape }}</option>{% endfor %}
+      </select>
+    </div>
+    {% endif %}
+  </div>
+  {% for sample in chart.cases %}
+    {% assign bars = chart.series.size | times: sample.rows.size %}
+    {% assign ceiling = sample.max | times: 1.0 %}
+    <div class="benchmark-case{% if bars > 10 or sample.rows.size > 5 or chart.horizontal %} benchmark-wide{% endif %}">
+      {% if sample.label %}<div class="benchmark-label">{{ sample.label | escape }}</div>{% endif %}
+      <div class="benchmark-plot">
+        <div class="benchmark-axis" aria-hidden="true">
+          {% for step in (0..4) %}
+          <span style="--tick: {{ step | times: 25 }}%"><span>{{ ceiling | times: step | divided_by: 4 | round: 8 }}</span></span>
+          {% endfor %}
+        </div>
+        {% for row in sample.rows %}
+        <div class="benchmark-group">
+          <div class="benchmark-name">{{ row.label | escape }}</div>
+          <div class="benchmark-bars">
+            {% for entry in row.values %}
+              {% assign parts = entry.value | round: digits | split: "." %}
+              <div class="benchmark-bar series-{{ forloop.index }}" style="--size: {{ entry.value | times: 100.0 | divided_by: ceiling | round: 6 }}%">
+                <span><span class="visually-hidden">{{ chart.series[forloop.index0] | escape }} </span>{{ parts[0] }}{% if digits > 0 %}.{{ parts[1] | append: '00000000' | slice: 0, digits }}{% endif %}</span>
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+      <div class="benchmark-legend" aria-hidden="true">
+        {% for name in chart.series %}<span><i class="series-{{ forloop.index }}"></i>{{ name | escape }}</span>{% endfor %}
+      </div>
+      <details class="benchmark-data">
+        <summary>View data</summary>
+        <table>
+          <caption>{{ chart.title | escape }}{% if sample.label %} · {{ sample.label | escape }}{% endif %} ({{ chart.unit | escape }}){% if sample.rows.first.values.first.min %} · Min–max in parentheses{% endif %}</caption>
+          <thead><tr><th scope="col">{{ chart.category | default: 'Method' | escape }}</th>{% for name in chart.series %}<th scope="col">{{ name | escape }}</th>{% endfor %}</tr></thead>
+          <tbody>
+            {% for row in sample.rows %}
+            <tr><th scope="row">{{ row.label | escape }}</th>
+              {% for entry in row.values %}<td>{{ entry.value | round: table_digits }}{% if entry.min != nil and entry.max != nil %}<small>({{ entry.min | round: table_digits }}–{{ entry.max | round: table_digits }})</small>{% endif %}</td>{% endfor %}
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </details>
+    </div>
+  {% endfor %}
+</div>

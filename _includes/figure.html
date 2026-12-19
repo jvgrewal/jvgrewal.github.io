@@ -1,0 +1,15 @@
+<figure class="article-figure"{% if include.id %} id="{{ include.id | escape }}"{% endif %}>
+  {% if include.benchmark %}
+    {% assign chart = site.data.benchmarks[include.benchmark] %}
+    {% if chart %}
+      {% include benchmark.html chart=chart %}
+    {% else %}
+      <strong>Missing benchmark data for {{ include.benchmark | escape }}</strong>
+    {% endif %}
+  {% else %}
+    <a class="figure-image" href="{{ include.src | relative_url | escape }}">
+      <img loading="lazy" decoding="async" src="{{ include.src | relative_url | escape }}" alt="{{ include.alt | escape }}"{% if include.width and include.height %} width="{{ include.width }}" height="{{ include.height }}"{% endif %}>
+    </a>
+  {% endif %}
+  <figcaption><strong>Figure {% if include.number %}{{ include.number | escape }}{% else %}<span class="figure-index"></span>{% endif %}.</strong> {{ include.caption | escape }}{% if include.source_url %} <a href="{{ include.source_url | escape }}">{{ include.source | default: 'Source' | escape }}</a>{% endif %}</figcaption>
+</figure>

@@ -30,6 +30,10 @@ Use the actual publication date and Detroit UTC offset (`-0400` during daylight 
 
 Markdown supports tables, fenced code blocks, links, images, and footnotes. For LaTeX equations, set `math: true` in front matter. Use Kramdown's `$$...$$` delimiters inline, or put them on their own lines for display math. Add `{: .math-display}` immediately below a display equation to preserve its wrapper when the Reading shelf processes collection content. A locally hosted, pinned KaTeX renderer formats the equations. Reading loads it when any shelf note uses math, including notes initially hidden by the selection. Native HTML/MathML is also supported.
 
+## Article figures
+
+Use `{% include figure.html src="/assets/post/diagram.svg" alt="…" caption="…" %}` on its own line for a numbered image. Optional `source` and `source_url` add a linked credit. For grouped comparisons use `{% include figure.html benchmark="timings" caption="…" %}` with data in `_data/benchmarks/timings.yml`. The chart accepts a title, unit, series names and cases. Each case has a label, a positive axis maximum (`max`) and rows with a label and an ordered list of measurements (`values`). Each measurement has a nonnegative `value` and optional `min` and `max`. Additional cases enable the configuration selector.
+
 ## Search and feeds
 
 `jekyll-seo-tag` generates page titles, descriptions, canonical URLs, social metadata, and structured data. `jekyll-sitemap` generates `/sitemap.xml`, and `jekyll-feed` generates `/feed.xml`. `robots.txt` allows crawling. These make the site eligible for indexing; search engines decide whether and when to index it.

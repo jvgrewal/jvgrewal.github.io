@@ -182,9 +182,7 @@ One important change in index arithmetic is that key is a position in the full s
 
 The outputs matched the reference in the correctness tests, so I then compared performance on my Mac’s 10-core Apple M5 GPU using PyTorch 2.15.0. The benchmark used float32, one sequence and one head, with sequence lengths of 64, 256, 1,024, and 2,048, head dimensions of 32 and 64, and both causal and noncausal attention.
 
-![Forward attention timings on Apple M5 for causal and noncausal attention, comparing explicit PyTorch, SDPA, and both Metal kernels.](/assets/flash-attention/benchmarks/2026-11-11-timings-clean.svg)
-
-*Forward time in ms (log scale), FP32 on Apple M5. Median and min–max of seven batches.*
+{% include figure.html id="timings" benchmark="flash-attention" caption="Forward pass on an Apple M5 with one attention head, FP32 and seven batches." %}
 
 As you can see from the results, tiling usually helped my implementation: the tiled kernel had a lower median time than the untiled version in 15 of the 16 configurations. For 2,048 tokens with d = 64 and causal masking, the untiled kernel took 3.066 ms and the tiled version took 2.159 ms, a 1.42× speedup. However, explicit PyTorch attention took 1.548 ms, and PyTorch’s built-in scaled_dot_product_attention (SDPA) took 0.263 ms. SDPA was faster than both of my kernels in every tested configuration.
 
