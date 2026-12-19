@@ -180,7 +180,7 @@ One important change in index arithmetic is that key is a position in the full s
 
 ## Conclusion
 
-The outputs matched the reference in the correctness tests, so I then compared performance on my Mac’s 10-core Apple M5 GPU using PyTorch 2.15.0. The benchmark used float32, one sequence and one head, with sequence lengths of 64, 256, 1,024, and 2,048, head dimensions of 32 and 64, and both causal and noncausal attention.
+The outputs matched the reference in the correctness tests, so I then compared performance on my Mac’s 10-core Apple M5 GPU using PyTorch 2.15.0.
 
 {% include figure.html id="timings" benchmark="flash-attention" caption="Forward pass on an Apple M5 with one attention head, FP32 and seven batches." %}
 
