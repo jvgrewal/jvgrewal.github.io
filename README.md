@@ -38,11 +38,9 @@ Markdown supports tables, fenced code blocks, links, images, and footnotes. For 
 
 Publish from the `main` branch at the repository root in Settings → Pages. GitHub's supported Jekyll build handles the plugins configured in `_config.yml`. The repository contains no theme dependency, analytics, or custom server. A small standalone script animates the glider favicon through four actual Life generations at 500ms per step. It follows the glider to keep the pattern centered, pauses in hidden tabs, and uses a matching still PNG frame when paused or reduced motion is enabled. The theme-aware static SVG remains the fallback when JavaScript or canvas is unavailable. Browser tab-icon updates vary by browser.
 
-Home also loads `assets/js/home-life.js`, a subtle gray (`#b8b8b8`) Game of Life canvas confined to equal-width desktop side margins around a centered reading column. At widths up to 900px, the animation sits in a 128px band at the bottom of the page, below the introduction. It stays in normal document flow so short and landscape screens scroll without overlapping the copy. The canvas is decorative, ignores pointer input, and pauses for reduced motion or hidden tabs. Writing and post pages do not include this canvas or its script.
-
 ## Automatic appearance
 
-The site follows the device’s `prefers-color-scheme` setting, with white paper and dark text in light mode and inverted colors in dark mode. CSS controls all page colors; the homepage canvas repaints immediately on a theme change. The glider favicon uses crisp 32px PNG frames with explicit light/dark colors, including when animation is paused. It refreshes on appearance changes, visibility, focus, and page restoration. Its static SVG fallback also follows system appearance. Animation timing, centered glider motion, reduced-motion support, and hidden-tab pauses are preserved. Printing uses a light background.
+The site follows the device’s `prefers-color-scheme` setting, with white paper and dark text in light mode and inverted colors in dark mode. CSS controls all page colors. The glider favicon uses crisp 32px PNG frames with explicit light/dark colors, including when animation is paused. It refreshes on appearance changes, visibility, focus, and page restoration. Its static SVG fallback also follows system appearance. Animation timing, centered glider motion, reduced-motion support, and hidden-tab pauses are preserved. Printing uses a light background.
 
 ## Reading
 
