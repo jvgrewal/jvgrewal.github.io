@@ -180,7 +180,7 @@ One important change in index arithmetic is that key is a position in the full s
 
 ## Conclusion
 
-The outputs matched the reference in the correctness tests, so I then compared performance on my Mac’s 10-core Apple M5 GPU using PyTorch 2.15.0.
+After verifying correctness, I benchmarked the implementations on my Mac’s 10-core Apple M5 GPU using PyTorch 2.15.0.
 
 {% include figure.html id="timings" benchmark="flash-attention" caption="Forward pass on an Apple M5 with one attention head, FP32 and seven batches." %}
 
