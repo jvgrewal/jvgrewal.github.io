@@ -10,7 +10,7 @@ article { counter-reset: article-figure; }
 .article-figure figcaption strong { color: var(--ink); font-weight: 550; margin-right: 3px; }
 .article-figure figcaption a { color: inherit; text-underline-offset: 2px; }
 .figure-index::after { content: counter(article-figure); }
-.figure-image { display: block; padding: 16px; background: var(--paper); cursor: zoom-in; }
+.figure-image { display: block; padding: 16px; cursor: zoom-in; }
 .figure-image img { display: block; margin: auto; height: auto; }
 
 .benchmark {
@@ -24,7 +24,6 @@ article { counter-reset: article-figure; }
   font-size: 12px;
   line-height: 1.45;
   font-variant-numeric: tabular-nums;
-  background: var(--paper);
 }
 @media screen and (prefers-color-scheme: dark) {
   .benchmark {
