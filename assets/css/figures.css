@@ -1,9 +1,5 @@
-/* Opt-in paper figures and benchmarks. Use the page background in light mode. */
+/* Opt-in paper figures and benchmarks. Use the page background in both themes. */
 article { counter-reset: article-figure; }
-.article-figure { --wash: var(--paper); }
-@media screen and (prefers-color-scheme: dark) {
-  .article-figure { --wash: inherit; }
-}
 .article-figure {
   counter-increment: article-figure;
   margin: 26px 0;
@@ -14,7 +10,7 @@ article { counter-reset: article-figure; }
 .article-figure figcaption strong { color: var(--ink); font-weight: 550; margin-right: 3px; }
 .article-figure figcaption a { color: inherit; text-underline-offset: 2px; }
 .figure-index::after { content: counter(article-figure); }
-.figure-image { display: block; padding: 16px; background: var(--wash); cursor: zoom-in; }
+.figure-image { display: block; padding: 16px; background: var(--paper); cursor: zoom-in; }
 .figure-image img { display: block; margin: auto; height: auto; }
 
 .benchmark {
@@ -28,7 +24,7 @@ article { counter-reset: article-figure; }
   font-size: 12px;
   line-height: 1.45;
   font-variant-numeric: tabular-nums;
-  background: var(--wash);
+  background: var(--paper);
 }
 @media screen and (prefers-color-scheme: dark) {
   .benchmark {
@@ -121,7 +117,7 @@ article { counter-reset: article-figure; }
 .benchmark-bar > span {
   position: absolute; bottom: calc(100% + 5px); left: 50%;
   transform: translateX(-50%); font-size: 11px; font-weight: 500; white-space: nowrap;
-  padding: 0 2px; background: var(--wash);
+  padding: 0 2px; background: var(--paper);
 }
 .benchmark .series-1 {
   background: repeating-linear-gradient(135deg, var(--stripe) 0 1px, transparent 1px 4px), var(--neutral);
