@@ -1,5 +1,9 @@
-/* Opt-in paper figures and benchmarks. Keep the reading column and code-block wash. */
+/* Opt-in paper figures and benchmarks. Use the page background in light mode. */
 article { counter-reset: article-figure; }
+.article-figure { --wash: var(--paper); }
+@media screen and (prefers-color-scheme: dark) {
+  .article-figure { --wash: inherit; }
+}
 .article-figure {
   counter-increment: article-figure;
   margin: 26px 0;
@@ -17,7 +21,7 @@ article { counter-reset: article-figure; }
   --grid: #d8d8dc;
   --neutral: #c8cbd3;
   --stripe: #969dab;
-  --blue: #5068d8;
+  --primary: var(--ink);
   --teal: #28877d;
   --ochre: #b77536;
   padding: 20px;
@@ -31,7 +35,6 @@ article { counter-reset: article-figure; }
     --grid: #303035;
     --neutral: #505159;
     --stripe: #838592;
-    --blue: #91a3ff;
     --teal: #64bbaf;
     --ochre: #efae74;
   }
@@ -67,7 +70,7 @@ article { counter-reset: article-figure; }
 }
 .benchmark-picker button:focus { outline: none; }
 .benchmark-trigger:focus-visible {
-  outline: 2px solid var(--blue); outline-offset: 2px;
+  outline: 2px solid var(--primary); outline-offset: 2px;
 }
 .benchmark-options {
   position: absolute; top: calc(100% + 6px); left: 0; z-index: 2;
@@ -123,7 +126,7 @@ article { counter-reset: article-figure; }
 .benchmark .series-1 {
   background: repeating-linear-gradient(135deg, var(--stripe) 0 1px, transparent 1px 4px), var(--neutral);
 }
-.benchmark .series-2, .benchmark-bar:only-child, .benchmark-legend span:only-child i { background: var(--blue); }
+.benchmark .series-2, .benchmark-bar:only-child, .benchmark-legend span:only-child i { background: var(--primary); }
 .benchmark .series-3 { background: var(--teal); }
 .benchmark .series-4 { background: var(--ochre); }
 .benchmark-legend { float: left; gap: 5px 16px; max-width: calc(100% - 90px); }
