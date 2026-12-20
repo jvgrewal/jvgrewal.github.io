@@ -17,7 +17,7 @@ article { counter-reset: article-figure; }
   --grid: #d8d8dc;
   --neutral: #c8cbd3;
   --stripe: #969dab;
-  --primary: var(--ink);
+  --primary: #7c3aed;
   --teal: #28877d;
   --ochre: #b77536;
   padding: 20px;
@@ -29,6 +29,7 @@ article { counter-reset: article-figure; }
 @media screen and (prefers-color-scheme: dark) {
   .benchmark {
     --grid: #303035;
+    --primary: #a78bfa;
     --neutral: #505159;
     --stripe: #838592;
     --teal: #64bbaf;

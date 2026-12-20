@@ -62,4 +62,4 @@ Horizontal paper browsing snaps to the nearest centered paper after scrolling se
 
 Held arrow navigation is paced to the cover transition and stops at the ends; releasing cancels automatic repeats. A short fixed position track shows the selected index in the full paper list, follows horizontal scroll progress, and hides for a single entry. It is separate from the centered cover.
 
-On Home, clicking “Josh!” expands a short bio and an ISEF photo. The text-only GitHub and Google Scholar links sit below the introduction in the same muted 13px type as the navigation.
+On Home, clicking “Josh!” expands a short bio and an ISEF photo. The GitHub, Google Scholar and LinkedIn profile links use inline SVGs from [Simple Icons v11.15.0](https://www.npmjs.com/package/simple-icons/v/11.15.0) in the navigation’s muted color.
