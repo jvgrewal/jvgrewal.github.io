@@ -54,9 +54,6 @@ p { margin: 0 0 18px; }
     image-rendering: pixelated; opacity: 0.05;
   }
 }
-@media screen and (prefers-color-scheme: dark) {
-  body::before { opacity: 0.03; }
-}
 .home-bio { margin: 0 0 18px; padding: 0; font-size: inherit; }
 .home-bio > summary { display: block; width: fit-content; list-style: none; font-weight: 400; pointer-events: none; }
 .home-bio > summary::-webkit-details-marker { display: none; }
@@ -86,6 +83,7 @@ ul.blog-posts li > p, ul.blog-posts li > div { flex: 0 0 100%; padding-left: 114
 .kicker, .post-meta, .post main > p:has(time) { font-size: 12px; color: var(--muted); }
 .post main > h1 { margin-bottom: 15px; }
 .post article { margin-top: 30px; }
+.post #back-to-writing { margin-top: 32px; }
 .lede { color: var(--muted); }
 .note { border-left: 2px solid var(--line); padding-left: 18px; margin: 25px 0; font-size: 14px; }
 .note p:last-child { margin-bottom: 0; }

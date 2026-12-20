@@ -13,15 +13,15 @@
   <link id="site-favicon" rel="icon" href="{{ '/assets/favicon.svg' | relative_url }}?v=theme-sync" type="image/svg+xml">
   <script src="{{ '/assets/js/favicon.js' | relative_url }}?v=theme-sync" defer></script>
   <script src="{{ '/assets/js/scroll.js' | relative_url }}?v=edge-snap-handoff" defer></script>
-  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v=site-grain">
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v=uniform-grain">
   {% if content contains 'class="article-figure"' %}
-  <link rel="stylesheet" href="{{ '/assets/css/figures.css' | relative_url }}?v=obsidian-purple-grain">
+  <link rel="stylesheet" href="{{ '/assets/css/figures.css' | relative_url }}?v=solid-picker">
   {% if content contains 'data-benchmark' %}
   <script src="{{ '/assets/js/figures.js' | relative_url }}?v=below-trigger" defer></script>
   {% endif %}
   {% endif %}
   {% if page.body_class == 'reading' %}
-  <link rel="stylesheet" href="{{ '/assets/css/reading.css' | relative_url }}?v=selected-reading-list">
+  <link rel="stylesheet" href="{{ '/assets/css/reading.css' | relative_url }}?v=transparent-edges">
   <script src="{{ '/assets/js/reading.js' | relative_url }}?v=edge-snap-handoff" defer></script>
   {% endif %}
   {% assign math_notes = site.reading | where: 'math', true %}

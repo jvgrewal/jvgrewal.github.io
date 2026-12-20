@@ -1,11 +1,12 @@
 .reading main { margin-top: 48px; }
-.paper-window { position: relative; margin: 0 -8px 12px; }
-.paper-window::before, .paper-window::after {
-  content: ''; position: absolute; top: 0; bottom: 0;
-  width: clamp(24px, 7vw, 40px); z-index: 10; pointer-events: none;
+/* Fade the covers to transparency so the page texture stays continuous. */
+.paper-window {
+  position: relative; margin: 0 -8px 12px;
+  --fade: clamp(24px, 7vw, 40px);
+  --shelf-mask: linear-gradient(to right, transparent, black var(--fade), black calc(100% - var(--fade)), transparent);
+  -webkit-mask-image: var(--shelf-mask);
+  mask-image: var(--shelf-mask);
 }
-.paper-window::before { left: 0; background: linear-gradient(to right, var(--paper), transparent); }
-.paper-window::after { right: 0; background: linear-gradient(to left, var(--paper), transparent); }
 .paper-shelf {
   overflow-x: auto; overflow-y: hidden;
   padding: 14px 8px 10px;
