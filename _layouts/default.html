@@ -13,7 +13,15 @@
   <link id="site-favicon" rel="icon" href="{{ '/assets/favicon.svg' | relative_url }}?v=theme-sync" type="image/svg+xml">
   <script src="{{ '/assets/js/favicon.js' | relative_url }}?v=theme-sync" defer></script>
   <script src="{{ '/assets/js/scroll.js' | relative_url }}?v=edge-snap-handoff" defer></script>
-  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v=alpine">
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v=page-arrival">
+  {% assign math_notes = site.reading | where: 'math', true %}
+  {% assign reading_css = '/assets/css/reading.css?v=transparent-edges' | relative_url %}
+  {% assign reading_js = '/assets/js/reading.js?v=edge-snap-handoff' | relative_url %}
+  {% if page.body_class == 'home' %}
+  {% assign lead_paper = site.reading | where_exp: 'paper', 'paper.shelf_order != nil' | sort: 'shelf_order' | first %}
+  <script defer src="{{ '/assets/js/warm-navigation.js' | relative_url }}" data-style="{{ reading_css }}" data-script="{{ reading_js }}"
+    {% if math_notes.size > 0 %}data-math-styles="{{ '/assets/vendor/katex-0.19.1/katex.min.css' | relative_url }} {{ '/assets/css/math.css' | relative_url }}"{% endif %}{% if lead_paper.thumbnail %} data-cover="{{ lead_paper.thumbnail | relative_url | escape }}"{% endif %}></script>
+  {% endif %}
   {% if content contains 'class="article-figure"' %}
   <link rel="stylesheet" href="{{ '/assets/css/figures.css' | relative_url }}?v=solid-picker">
   {% if content contains 'data-benchmark' %}
@@ -21,10 +29,9 @@
   {% endif %}
   {% endif %}
   {% if page.body_class == 'reading' %}
-  <link rel="stylesheet" href="{{ '/assets/css/reading.css' | relative_url }}?v=transparent-edges">
-  <script src="{{ '/assets/js/reading.js' | relative_url }}?v=edge-snap-handoff" defer></script>
+  <link rel="stylesheet" href="{{ reading_css }}">
+  <script src="{{ reading_js }}" defer></script>
   {% endif %}
-  {% assign math_notes = site.reading | where: 'math', true %}
   {% if page.math or page.body_class == 'reading' and math_notes.size > 0 %}
   <link rel="stylesheet" href="{{ '/assets/vendor/katex-0.19.1/katex.min.css' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/math.css' | relative_url }}">
@@ -49,7 +56,7 @@
   <main>{{ content }}</main>
   {% if page.body_class == 'home' %}
   <canvas class="mountains" aria-hidden="true"></canvas>
-  <script src="{{ '/assets/js/mountains.js' | relative_url }}" defer></script>
+  <script src="{{ '/assets/js/mountains.js' | relative_url }}?v=foothills" defer></script>
   {% endif %}
 </body>
 </html>

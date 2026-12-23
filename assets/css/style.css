@@ -146,31 +146,26 @@ nav a[aria-current="page"] { color: var(--ink); text-decoration: underline; }
   nav p { gap: 12px; }
   body > header { column-gap: 8px; }
 }
-body.home { padding: 0; max-width: none; min-height: 100svh; display: flex; flex-direction: column; font-size: 16px; }
+/* Continue the foreground below the fold, then fade to the page texture. */
+html:has(body.home) { overscroll-behavior-y: none; }
+body.home { --foothills: 48px; padding: 0; max-width: none; min-height: calc(100svh + var(--foothills)); min-height: calc(100dvh + var(--foothills)); display: flex; flex-direction: column; font-size: 16px; }
 .home > header, .home > main { width: 100%; max-width: 680px; margin-inline: auto; padding-inline: 28px; }
 .home > header { padding-top: 48px; }
 .home > main { padding-bottom: 52px; }
-.mountains { display: block; width: 100%; height: clamp(160px, min(30svh, 32vw), 320px); margin-top: auto; flex: none; pointer-events: none; color: var(--ink); }
+.mountains { display: block; width: 100%; height: calc(clamp(160px, min(30svh, 32vw), 320px) + var(--foothills)); margin-top: auto; flex: none; pointer-events: none; color: var(--ink); }
 @media (max-width: 600px) {
   .home > header, .home > main { padding-inline: 24px; }
   .home > header { padding-top: 30px; }
 }
 @media print { .mountains { display: none; } }
 .mountains {
-  --slope-fade: linear-gradient(to bottom, black 58%, rgb(0 0 0 / 88%) 75%, rgb(0 0 0 / 42%) 100%);
+  --slope-fade: linear-gradient(to bottom, black 48%, rgb(0 0 0 / 88%) 62%, rgb(0 0 0 / 42%) calc(100% - var(--foothills)), transparent 100%);
   -webkit-mask-image: var(--slope-fade);
   mask-image: var(--slope-fade);
 }
 
-/* Use native cross-document fades without delaying links or browser history. */
+/* Fade only the incoming content. Leave the header and grain in place. */
 @media screen and (prefers-reduced-motion: no-preference) {
-  @view-transition { navigation: auto; }
-  ::view-transition-old(root), ::view-transition-new(root) {
-    animation-duration: 170ms;
-    animation-timing-function: ease-out;
-  }
-  @supports not (view-transition-name: none) {
-    main { animation: page-arrive 170ms ease-out; }
-  }
+  main, .mountains { animation: page-arrive 180ms ease-out; }
 }
 @keyframes page-arrive { from { opacity: 0; } to { opacity: 1; } }

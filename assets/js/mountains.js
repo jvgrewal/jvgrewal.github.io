@@ -19,10 +19,11 @@
     [[0,.36],[.08,.22],[.15,.32],[.22,.17],[.295,.31],[.33,.24],[.4,.16],[.47,.24],[.54,.14],[.62,.27],[.69,.18],[.76,.26],[.83,.17],[.91,.33],[.94,.29],[1,.43]]
   ];
   function render() {
-    const w=canvas.clientWidth, h=canvas.clientHeight;
+    const extra = parseFloat(getComputedStyle(canvas).getPropertyValue('--foothills')) || 0;
+    const w = canvas.clientWidth, h = canvas.clientHeight - extra;
     if (!w || !h) return;
     const dpr=Math.min(devicePixelRatio, 2);
-    canvas.width=Math.round(w*dpr); canvas.height=Math.round(h*dpr);
+    canvas.width=Math.round(w*dpr); canvas.height=Math.round((h+extra)*dpr);
     ctx.setTransform(dpr,0,0,dpr,0,0);
     const size = w < 520 ? 7.5 : Math.min(11, Math.max(9, h / 30));
     ctx.font=size+'px Menlo, monospace';
@@ -44,7 +45,7 @@
       const p = i + .5 + 111*k;
       return (ha+(hb-ha)*(x-a)/(b-a)) * (1 - Math.min(.26,edge*1.6)) + .087*noise(p/5)+.048*noise(p/2)+.036*noise(p);
     }));
-    for(let i=0;i<cols;i++) for(let r=0;r<rows;r++){
+    for(let i=0;i<cols;i++) for(let r=-Math.ceil(extra/dy);r<rows;r++){
       const y=(r+.5)/rows;
       const k=shape.findLastIndex(s=>s[i]>=y);
       if(k<0)continue;
@@ -62,7 +63,7 @@
       let char=ramp[Math.floor(shade*ramp.length)];
       if(depth<1) char=at(i+1)-at(i-1)>.035?'/':at(i-1)-at(i+1)>.035?'\\':u>.5?'^':'-';
       else if(shade<.42 && u>.65)char=slope>0?'/':'\\';
-      const fade=Math.max(0,1-depth/(rows*(k === 2 ? .46 : .67)));
+      const fade=Math.max(0,1-(depth+Math.min(r,0))/(rows*(k === 2 ? .46 : .67)));
       ctx.globalAlpha=[.32,.79,.6][k]*fade*(.75+.25*u);
       ctx.fillText(char, (i+.5)*dx,h-(r+.5)*dy);
     }
