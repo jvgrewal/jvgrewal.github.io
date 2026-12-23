@@ -13,7 +13,7 @@
   <link id="site-favicon" rel="icon" href="{{ '/assets/favicon.svg' | relative_url }}?v=theme-sync" type="image/svg+xml">
   <script src="{{ '/assets/js/favicon.js' | relative_url }}?v=theme-sync" defer></script>
   <script src="{{ '/assets/js/scroll.js' | relative_url }}?v=edge-snap-handoff" defer></script>
-  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v=uniform-grain">
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v=alpine">
   {% if content contains 'class="article-figure"' %}
   <link rel="stylesheet" href="{{ '/assets/css/figures.css' | relative_url }}?v=solid-picker">
   {% if content contains 'data-benchmark' %}
@@ -36,15 +36,20 @@
 <body class="{{ page.body_class | default: 'page' }}">
   {% if site.reading_preview %}<aside class="preview-notice">Local preview</aside>{% endif %}
   <header>
-    <a class="title" href="{{ '/' | relative_url }}"><h1>{{ site.title }}</h1></a>
+    <a class="title" href="{{ '/' | relative_url }}"{% if page.body_class == 'home' %} aria-current="page"{% endif %}>
+      <span>{{ site.title }}</span>
+    </a>
     <nav aria-label="Main navigation">
       <p>
-        <a href="{{ '/' | relative_url }}"{% if page.body_class == 'home' %} aria-current="page"{% endif %}>Home</a>
         <a href="{{ '/blog/' | relative_url }}"{% if page.body_class == 'blog' or page.layout == 'post' %} aria-current="page"{% endif %}>Writing</a>
         <a href="{{ '/reading/' | relative_url }}"{% if page.body_class == 'reading' %} aria-current="page"{% endif %}>Reading</a>
       </p>
     </nav>
   </header>
   <main>{{ content }}</main>
+  {% if page.body_class == 'home' %}
+  <canvas class="mountains" aria-hidden="true"></canvas>
+  <script src="{{ '/assets/js/mountains.js' | relative_url }}" defer></script>
+  {% endif %}
 </body>
 </html>
