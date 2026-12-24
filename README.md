@@ -54,7 +54,7 @@ Start drafts outside the public checkout with `templates/reading-note.md`. Only 
 
 The FlashAttention Reading note and Writing implementation post have reciprocal Related links at the bottom. The Writing introduction also links to the Reading summary. Each note’s main title links directly to the original paper. The shelf has no small numbered captions, author/year/category row, or separate source-link row.
 
-The shelf contains FlashAttention, Attention Is All You Need, and the original Vision Transformer paper. FlashAttention has published notes and a short SEO description; the other note bodies and descriptions remain blank. Only approved notes and public assets are included; private drafts, original PDFs, and illustrative preview examples remain outside this checkout.
+The shelf contains FlashAttention, Deep Learning, PyTorch 2, and Attention Is All You Need, all with published notes. Only approved notes and public assets are included; private drafts, original PDFs, and illustrative preview examples remain outside this checkout.
 
 The shelf uses upright, uncovered papers. A lightweight wheel controller (`assets/js/scroll.js`) adds a short ease-out to vertical page scrolling and horizontal gestures on the paper rail. Touch and keyboard scrolling remain native; code blocks, tables, nested widgets, zoom gestures, and reduced-motion preferences bypass damping.
 
