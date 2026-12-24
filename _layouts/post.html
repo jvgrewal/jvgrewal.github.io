@@ -2,9 +2,8 @@
 layout: default
 body_class: post
 ---
+<p class="post-meta post-date"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%b %Y' }}</time></p>
 <h1>{{ page.title | escape }}</h1>
-<div class="post-details">
-<p class="post-meta"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%b %Y' }}</time></p>
 {% if page.tags.size > 0 %}
 <ul class="post-tags" aria-label="Tags">
   {% for tag in page.tags %}
@@ -12,6 +11,5 @@ body_class: post
   {% endfor %}
 </ul>
 {% endif %}
-</div>
 <article>{{ content }}</article>
 <p id="back-to-writing"><a href="{{ '/blog/' | relative_url }}">Back to writing</a></p>
