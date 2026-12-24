@@ -13,7 +13,7 @@
   <link id="site-favicon" rel="icon" href="{{ '/assets/favicon.svg' | relative_url }}?v=theme-sync" type="image/svg+xml">
   <script src="{{ '/assets/js/favicon.js' | relative_url }}?v=theme-sync" defer></script>
   <script src="{{ '/assets/js/scroll.js' | relative_url }}?v=edge-snap-handoff" defer></script>
-  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v=page-arrival">
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v=viewport-home">
   {% assign math_notes = site.reading | where: 'math', true %}
   {% assign reading_css = '/assets/css/reading.css?v=transparent-edges' | relative_url %}
   {% assign reading_js = '/assets/js/reading.js?v=edge-snap-handoff' | relative_url %}
@@ -56,7 +56,7 @@
   <main>{{ content }}</main>
   {% if page.body_class == 'home' %}
   <canvas class="mountains" aria-hidden="true"></canvas>
-  <script src="{{ '/assets/js/mountains.js' | relative_url }}?v=foothills" defer></script>
+  <script src="{{ '/assets/js/mountains.js' | relative_url }}?v=viewport-home" defer></script>
   {% endif %}
 </body>
 </html>

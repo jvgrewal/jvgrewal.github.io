@@ -146,20 +146,32 @@ nav a[aria-current="page"] { color: var(--ink); text-decoration: underline; }
   nav p { gap: 12px; }
   body > header { column-gap: 8px; }
 }
-/* Continue the foreground below the fold, then fade to the page texture. */
+/* Fit the landscape into the space left by the introduction. */
 html:has(body.home) { overscroll-behavior-y: none; }
-body.home { --foothills: 48px; padding: 0; max-width: none; min-height: calc(100svh + var(--foothills)); min-height: calc(100dvh + var(--foothills)); display: flex; flex-direction: column; font-size: 16px; }
-.home > header, .home > main { width: 100%; max-width: 680px; margin-inline: auto; padding-inline: 28px; }
+body.home {
+  padding: 0; max-width: none; min-height: 100vh; min-height: 100dvh;
+  display: flex; flex-direction: column; font-size: 16px;
+}
+@media screen {
+  body.home:not(:has(.home-bio[open])) { height: 100vh; height: 100dvh; }
+}
+.home > header, .home > main { flex: none; width: 100%; max-width: 680px; margin-inline: auto; padding-inline: 28px; }
 .home > header { padding-top: 48px; }
-.home > main { padding-bottom: 52px; }
-.mountains { display: block; width: 100%; height: calc(clamp(160px, min(30svh, 32vw), 320px) + var(--foothills)); margin-top: auto; flex: none; pointer-events: none; color: var(--ink); }
+.home > main { padding-bottom: min(52px, 6svh); }
+.mountains { display: block; width: 100%; height: clamp(160px, min(30svh, 32vw), 320px); min-height: 0; margin-top: auto; flex: 0 1 auto; pointer-events: none; color: var(--ink); }
 @media (max-width: 600px) {
   .home > header, .home > main { padding-inline: 24px; }
   .home > header { padding-top: 30px; }
 }
+@media screen and (max-height: 480px) {
+  .home > header { padding-top: 14px; }
+  .home > main { margin-top: 20px; padding-bottom: 8px; }
+  .home-bio, .home > main > p { margin-bottom: 10px; }
+  .home .profile-links { margin-top: 12px; }
+}
 @media print { .mountains { display: none; } }
 .mountains {
-  --slope-fade: linear-gradient(to bottom, black 48%, rgb(0 0 0 / 88%) 62%, rgb(0 0 0 / 42%) calc(100% - var(--foothills)), transparent 100%);
+  --slope-fade: linear-gradient(to bottom, black 58%, rgb(0 0 0 / 88%) 75%, rgb(0 0 0 / 42%) 92%, transparent 100%);
   -webkit-mask-image: var(--slope-fade);
   mask-image: var(--slope-fade);
 }
