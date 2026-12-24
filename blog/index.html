@@ -9,7 +9,7 @@ description: "Technical writing by Joshveer Grewal on ML systems, interpretabili
 <ul class="blog-posts">
   {% for post in site.posts %}
   <li>
-    <span><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%b %-d, %Y' }}</time></span>
+    <span><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%b %Y' }}</time></span>
     <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
   </li>
   {% endfor %}

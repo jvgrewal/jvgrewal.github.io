@@ -4,7 +4,7 @@ body_class: post
 ---
 <h1>{{ page.title | escape }}</h1>
 <div class="post-details">
-<p class="post-meta"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%b %-d, %Y' }}</time></p>
+<p class="post-meta"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%b %Y' }}</time></p>
 {% if page.tags.size > 0 %}
 <ul class="post-tags" aria-label="Tags">
   {% for tag in page.tags %}
