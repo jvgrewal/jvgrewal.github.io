@@ -44,9 +44,12 @@ A frame holds a function call's execution state. PEP 523 introduced CPython's fr
 5. Generate replacement bytecode.
 6. Cache and execute it.
 
-![Figure 1: TorchDynamo frame evaluation, graph capture, compilation, and caching.](/assets/pytorch-2/figure-1-dynamo-overview.png)
-
-*Figure 1 from [PyTorch 2, Ansel et al. (2024)](https://docs.pytorch.org/assets/pytorch2-2.pdf).*
+<figure class="article-figure" id="pytorch-2-figure-1">
+    <a class="figure-image" href="/assets/pytorch-2/figure-1-dynamo-overview.png">
+      <img loading="lazy" decoding="async" src="/assets/pytorch-2/figure-1-dynamo-overview.png" alt="TorchDynamo intercepts Python frame evaluation and passes captured graphs to the compiler." width="1020" height="678" />
+    </a>
+  <figcaption><strong>Figure 1.</strong> How TorchDynamo captures and caches FX graphs. <a href="https://docs.pytorch.org/assets/pytorch2-2.pdf#page=4">Ansel et al. (2024)</a></figcaption>
+</figure>
 
 Guards check whether the assumptions used to compile a function still hold so Dynamo can reuse the compiled version. Symbolic evaluation is how Dynamo follows Python bytecode while building a graph of tensor operations. It models what instructions do using tracked representations of values. Dynamo models the Python structures surrounding tensors so it can extract tensor computation while preserving intended program behavior.
 
@@ -90,6 +93,6 @@ The system reduces the cost of reasoning about shapes by:
 
 Unbacked symbolic integers come from data-dependent operations such as nonzero() or item() and lack hints during capture. Control flow requiring their values can cause graph breaks. It reduces unnecessary breaks by avoiding redundant tensor-property calculations, delaying unused calculations, and allowing users to specify bounds on these values.
 
-**Experimental Results**
+**Results**
 
 Across TorchBench, HuggingFace, and TIMM, TorchDynamo captured graphs for more models than TorchScript while adding very little runtime overhead. TorchInductor generally outperformed the six other tested backends, with reported geometric mean speedups of 2.27× for inference and 1.41× for training over eager PyTorch on an NVIDIA A100.
