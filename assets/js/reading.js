@@ -9,11 +9,22 @@
   const row = library.querySelector('[data-paper-row]');
   const shelf = library.querySelector('.paper-shelf');
   const position = library.querySelector('[data-paper-position]');
+  const papers = links.map(link => link.querySelector('.paper-object')).filter(Boolean);
+  // How far a sheet opens while scrolling past: 0 is a resting cover, 1 is fully open.
+  const PASSING_SIZE = .5;
+  // Opening starts softly, then moves quickly to rest.
+  const OPENING = {duration: 240, easing: 'cubic-bezier(.3,.15,.2,1)'};
+  // How long scrolling must pause before the centered sheet opens.
+  // Much below 60ms, sheets start opening between slow wheel events.
+  const SETTLE_DELAY = 60;
+  // Scrolling again mid-opening blends back into the scroll-driven sizes.
+  const HANDOVER = {duration: 220, easing: 'cubic-bezier(.3,.2,.3,1)'};
   let snapTimer = null;
   let touching = false;
   let userScrolling = false;
   let touchOrigin = null;
   let paperAnimations = [];
+  let browsing = null;
   let heldKey = null;
   let pendingDirection = 0;
   let keyboardTimer = null;
@@ -26,31 +37,128 @@
     paperAnimations = [];
   }
 
-  function snapshotPapers() {
-    const before = new Map();
-    links.forEach(link => {
-      const element = link.querySelector('.paper-object');
-      if (element) before.set(element, element.getBoundingClientRect());
+  // Return every sheet to its CSS size and position.
+  function resetPapers() {
+    stopPaperAnimations();
+    browsing = null;
+    library.classList.toggle('is-moving', false);
+    papers.forEach(paper => {
+      paper.style.transform = '';
+      paper.style.setProperty('--edge', '');
+      paper.style.setProperty('--lift', '');
     });
-    return before;
   }
 
-  function animatePapers(before) {
+  function snapshotPapers() {
+    return new Map(papers.map(paper => [paper, paper.getBoundingClientRect()]));
+  }
+
+  // Carry each sheet from where it was seen to where it now belongs. The motion
+  // is added to the scroll-driven transform, so scrolling can continue under it.
+  function animatePapers(before, timing) {
     if (motion.matches) return;
-    before.forEach((old, element) => {
-      if (typeof element.animate !== 'function') return;
-      const next = element.getBoundingClientRect();
-      if (!next.width) return;
+    const widths = papers.map(paper => paper.offsetWidth);
+    const rest = Math.min(...widths);
+    const range = Math.max(...widths) - rest || 1;
+    papers.forEach((paper, i) => {
+      const old = before.get(paper);
+      if (!old || typeof paper.animate !== 'function') return;
+      const next = paper.getBoundingClientRect();
+      if (!next.width || !old.width) return;
       const scale = old.width / next.width;
       const x = old.left - next.left;
       const y = old.top - next.top;
       if (Math.abs(x) < .5 && Math.abs(y) < .5 && Math.abs(scale - 1) < .005) return;
-      // Map the old sheet onto its new layout, then let it open as neighbors move.
-      paperAnimations.push(element.animate([
-        {transform: `translate(${x}px, ${y}px) scale(${scale})`},
-        {transform: 'none'}
-      ], {duration: 440, easing: 'cubic-bezier(.2,.8,.2,1)'}));
+      const applied = next.width / widths[i];
+      paperAnimations.push(paper.animate([
+        {
+          transform: `translate(${x / applied}px, ${y / applied}px) scale(${scale})`,
+          '--edge': widths[i] / old.width - widths[i] / next.width,
+          '--lift': (old.width - next.width) / range
+        },
+        {transform: 'translate(0px, 0px) scale(1)', '--edge': 0, '--lift': 0}
+      ], {...timing, composite: 'add'}));
     });
+    const last = paperAnimations[paperAnimations.length - 1];
+    if (!last) return;
+    library.classList.toggle('is-moving', true);
+    last.onfinish = () => {
+      paperAnimations = [];
+      if (!browsing) library.classList.toggle('is-moving', false);
+    };
+  }
+
+  function measurePapers() {
+    const widths = links.map(link => link.offsetWidth);
+    const padding = parseFloat(getComputedStyle(shelf).paddingLeft) || 0;
+    const bottoms = papers.map(paper => parseFloat(getComputedStyle(paper).bottom) || 0);
+    return {
+      selected: Math.max(0, links.findIndex(link => link.classList.contains('is-selected'))),
+      widths,
+      rest: Math.min(...widths),
+      full: Math.max(...widths),
+      gap: links[1].offsetLeft - links[0].offsetLeft - widths[0],
+      middles: links.map((link, i) => link.offsetLeft + widths[i] / 2 + padding - shelf.clientWidth / 2),
+      stops: links.map(centerPosition),
+      sheets: papers.map(paper => ({width: paper.offsetWidth, height: paper.offsetHeight})),
+      bottoms,
+      low: Math.min(...bottoms),
+      high: Math.max(...bottoms)
+    };
+  }
+
+  // Size sheets from the scroll position: each one swells as it crosses the
+  // center, and the selected one eases down from full size as it leaves.
+  function browsePapers() {
+    if (!userScrolling || motion.matches || links.length < 2 || papers.length !== links.length) return;
+    const interrupted = !browsing && paperAnimations.length ? snapshotPapers() : null;
+    if (interrupted) stopPaperAnimations();
+    if (!browsing) {
+      browsing = measurePapers();
+      library.classList.toggle('is-moving', true);
+    }
+    const {selected, widths, rest, full, gap, middles, stops, sheets, bottoms, low, high} = browsing;
+    const offset = shelf.scrollLeft;
+    const index = fractionalIndex(stops, offset);
+    const away = Math.min(1, Math.abs(index - selected));
+    const peak = 1 - (1 - PASSING_SIZE) * away * away * (3 - 2 * away);
+    const open = links.map((_, i) => {
+      const distance = Math.abs(i - index);
+      return distance < 1 ? peak * (1 + Math.cos(Math.PI * distance)) / 2 : 0;
+    });
+    // Lay the resized sheets side by side, keeping the scroll point centered.
+    let edge = 0;
+    const centers = open.map(amount => {
+      const width = rest + amount * (full - rest);
+      const middle = edge + width / 2;
+      edge += width + gap;
+      return middle;
+    });
+    const lower = Math.floor(index);
+    const upper = Math.min(lower + 1, links.length - 1);
+    const focus = centers[lower] + (centers[upper] - centers[lower]) * (index - lower);
+    const beyond = offset - Math.max(stops[0], Math.min(stops[stops.length - 1], offset));
+    papers.forEach((paper, i) => {
+      const {width, height} = sheets[i];
+      const scale = (rest + open[i] * (full - rest) - widths[i] + width) / width;
+      const x = centers[i] - focus - beyond - (middles[i] - offset) + width * (1 - scale) / 2;
+      const y = height * (1 - scale) + bottoms[i] - low - open[i] * (high - low);
+      paper.style.transform = `translate(${x.toFixed(2)}px, ${y.toFixed(2)}px) scale(${scale.toFixed(4)})`;
+      paper.style.setProperty('--edge', (1 / scale).toFixed(4));
+      paper.style.setProperty('--lift', open[i].toFixed(4));
+    });
+    if (interrupted) animatePapers(interrupted, HANDOVER);
+  }
+
+  // Leave just enough room at each end to center its sheet at its current size,
+  // so an open first or last sheet has no empty space to scroll into.
+  function fitRail() {
+    if (!shelf || !row) return;
+    const style = getComputedStyle(shelf);
+    const innerWidth = shelf.clientWidth - (parseFloat(style.paddingLeft) || 0) - (parseFloat(style.paddingRight) || 0);
+    const room = link => `${Math.max(0, (innerWidth - link.offsetWidth) / 2)}px`;
+    row.style.setProperty('--rail-start', room(links[0]));
+    row.style.setProperty('--rail-end', room(links[links.length - 1]));
   }
 
   function centerPosition(link) {
@@ -59,14 +167,22 @@
     return Math.max(0, Math.min(shelf.scrollWidth - shelf.clientWidth, target));
   }
 
-  function center(link, smooth = true) {
+  function center(link) {
     if (!shelf) return;
     // Hand control from wheel easing to centering before either can write again.
     shelf.dispatchEvent(new Event('reading:before-center', {bubbles: true}));
     const left = centerPosition(link);
     if (Math.abs(shelf.scrollLeft - left) > .75) {
-      shelf.scrollTo({left, behavior: smooth && !motion.matches ? 'smooth' : 'instant'});
+      shelf.scrollTo({left, behavior: 'instant'});
     }
+  }
+
+  function fractionalIndex(stops, offset) {
+    let lower = 0;
+    while (lower < stops.length - 1 && offset > stops[lower + 1]) lower++;
+    const upper = Math.min(lower + 1, stops.length - 1);
+    const distance = stops[upper] - stops[lower];
+    return lower + (distance ? Math.max(0, Math.min(1, (offset - stops[lower]) / distance)) : 0);
   }
 
   function updatePosition() {
@@ -74,13 +190,7 @@
     position.hidden = links.length < 2;
     let index = Math.max(0, links.findIndex(link => link.classList.contains('is-selected')));
     if (userScrolling && shelf && links.length > 1) {
-      const centers = links.map(centerPosition);
-      const offset = shelf.scrollLeft;
-      let lower = 0;
-      while (lower < links.length - 1 && offset > centers[lower + 1]) lower++;
-      const upper = Math.min(lower + 1, links.length - 1);
-      const distance = centers[upper] - centers[lower];
-      index = lower + (distance ? Math.max(0, Math.min(1, (offset - centers[lower]) / distance)) : 0);
+      index = fractionalIndex(browsing ? browsing.stops : links.map(centerPosition), shelf.scrollLeft);
     }
     position.classList.toggle('is-tracking', userScrolling);
     position.style.setProperty('--position-size', `${100 / Math.max(1, links.length)}%`);
@@ -92,8 +202,8 @@
     snapTimer = null;
     userScrolling = false;
     const changed = !link.classList.contains('is-selected');
-    const before = changed && !motion.matches ? snapshotPapers() : null;
-    if (changed) stopPaperAnimations();
+    const before = motion.matches ? null : snapshotPapers();
+    resetPapers();
     links.forEach(item => {
       const active = item === link;
       item.classList.toggle('is-selected', active);
@@ -116,8 +226,10 @@
     if (description && link.dataset.description) description.content = link.dataset.description;
     if (changed) status.textContent = `${link.dataset.title} selected`;
     updatePosition();
-    if (before) animatePapers(before);
+    fitRail();
+    // Center first, so opening and centering play as one movement.
     center(link);
+    if (before) animatePapers(before, OPENING);
   }
 
   function snapToNearest() {
@@ -133,7 +245,8 @@
   function queueSnap() {
     if (snapTimer !== null) clearTimeout(snapTimer);
     snapTimer = null;
-    if (userScrolling && !touching) snapTimer = setTimeout(snapToNearest, 110);
+    if (userScrolling && !touching) snapTimer = setTimeout(snapToNearest, SETTLE_DELAY);
+    browsePapers();
     updatePosition();
   }
 
@@ -143,13 +256,10 @@
     if (snapTimer !== null) clearTimeout(snapTimer);
     snapTimer = null;
     userScrolling = false;
-    stopPaperAnimations();
-    const style = getComputedStyle(shelf);
-    const innerWidth = shelf.clientWidth - (parseFloat(style.paddingLeft) || 0) - (parseFloat(style.paddingRight) || 0);
-    const restWidth = Math.min(...links.map(link => link.offsetWidth));
-    row.style.setProperty('--rail-edge', `${Math.max(0, (innerWidth - restWidth) / 2)}px`);
+    resetPapers();
+    fitRail();
     updatePosition();
-    center(links.find(link => link.classList.contains('is-selected')) || links[0], false);
+    center(links.find(link => link.classList.contains('is-selected')) || links[0]);
   }
 
   function stopKeyboard() {
@@ -180,7 +290,7 @@
     next.focus({preventScroll: true});
     select(next, true, keyboardSteps > 0);
     keyboardSteps++;
-    // Let each 440ms cover transition settle; do not follow the OS repeat rate.
+    // Let each cover transition settle; do not follow the OS repeat rate.
     keyboardReadyAt = performance.now() + (motion.matches ? 180 : 480);
     if (heldKey) scheduleKeyboard();
   }
@@ -273,7 +383,10 @@
     if (snapTimer !== null) clearTimeout(snapTimer);
     snapTimer = null;
     userScrolling = false;
-    if (document.hidden) stopPaperAnimations();
+    if (document.hidden && shelf && links.length) {
+      resetPapers();
+      center(links.find(link => link.classList.contains('is-selected')) || links[0]);
+    }
   });
   motion.addEventListener('change', () => { stopKeyboard(); layout(); });
   layout();

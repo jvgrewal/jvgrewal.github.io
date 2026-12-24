@@ -1,3 +1,6 @@
+/* --edge keeps the stacked pages the same thickness while a sheet is scaled; --lift deepens its shadow. */
+@property --edge { syntax: '<number>'; inherits: true; initial-value: 1; }
+@property --lift { syntax: '<number>'; inherits: true; initial-value: 0; }
 .reading main { margin-top: 48px; }
 /* Fade the covers to transparency so the page texture stays continuous. */
 .paper-window {
@@ -10,7 +13,7 @@
 .paper-shelf {
   overflow-x: auto; overflow-y: hidden;
   padding: 14px 8px 10px;
-  scrollbar-width: none; -ms-overflow-style: none; overscroll-behavior-x: contain;
+  scrollbar-width: none; -ms-overflow-style: none; overscroll-behavior-x: none;
 }
 .paper-shelf::-webkit-scrollbar { display: none; width: 0; height: 0; }
 .paper-row {
@@ -18,7 +21,8 @@
   --card-active: 280px;
   position: relative; display: flex; align-items: flex-end; gap: 10px;
   width: max-content; min-width: 100%;
-  padding-inline: var(--rail-edge, 0px);
+  padding-inline: var(--rail-start, 0px) var(--rail-end, 0px);
+  overflow-x: clip; /* Moving sheets must not extend the scroll range. */
 }
 .paper-link {
   flex: 0 0 var(--card-rest); width: var(--card-rest); min-width: 0; padding: 0 6px 17px;
@@ -26,19 +30,24 @@
 }
 .paper-slot { display: block; position: relative; height: calc((var(--card-active) - 12px) * 1.29445 + 32px); }
 .paper-object {
-  display: block; position: absolute; left: 0; right: 0; bottom: 18px; aspect-ratio: 360 / 466; background: #fff; z-index: 1;
+  display: block; position: absolute; left: 0; width: 100%; bottom: 18px; aspect-ratio: 360 / 466; background: #fff; z-index: 1;
   transform-origin: top left;
   border: 1px solid #d6d6d6;
-  box-shadow: 2px 2px 0 #fafafa, 3px 3px 0 #d6d6d6, 4px 4px 0 #fafafa, 5px 5px 0 #d6d6d6, 0 8px 16px #00000014;
-  transition: box-shadow 380ms;
+  --page: calc(1px * var(--edge));
+  box-shadow:
+    calc(2 * var(--page)) calc(2 * var(--page)) 0 #fafafa, calc(3 * var(--page)) calc(3 * var(--page)) 0 #d6d6d6,
+    calc(4 * var(--page)) calc(4 * var(--page)) 0 #fafafa, calc(5 * var(--page)) calc(5 * var(--page)) 0 #d6d6d6,
+    0 calc((8 + 4 * var(--lift)) * var(--page)) calc((16 + 4 * var(--lift)) * var(--page)) rgb(0 0 0 / calc(.08 + .045 * var(--lift)));
+  transition: --lift 380ms;
 }
 .paper-object img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .paper-link:hover { text-decoration: none; z-index: 3; color: var(--ink); }
-.paper-link:hover .paper-object, .paper-link:focus-visible .paper-object { box-shadow: 2px 2px 0 #fafafa, 3px 3px 0 #d6d6d6, 4px 4px 0 #fafafa, 5px 5px 0 #d6d6d6, 0 12px 20px #00000020; }
+.paper-link:hover .paper-object, .paper-link:focus-visible .paper-object { --lift: 1; }
+.is-moving .paper-object { transition: none; }
 .paper-link.is-selected { flex-basis: var(--card-active); width: var(--card-active); z-index: 4; color: var(--ink); }
 .paper-link.is-selected .paper-object {
   bottom: 26px;
-  box-shadow: 2px 2px 0 #fafafa, 3px 3px 0 #d6d6d6, 4px 4px 0 #fafafa, 5px 5px 0 #d6d6d6, 0 12px 20px #00000020;
+  --lift: 1;
 }
 .paper-link:focus-visible { outline: none; }
 .paper-position { display: none; width: min(200px, 50%); height: 2px; margin: 0 auto 12px; background: var(--line); pointer-events: none; }
