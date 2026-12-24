@@ -7,7 +7,7 @@ article { counter-reset: article-figure; }
   break-inside: avoid;
 }
 .article-figure figcaption { margin-top: 10px; text-wrap: pretty; font-size: 13px; line-height: 1.55; }
-.article-figure figcaption strong { color: var(--ink); font-weight: 550; margin-right: 3px; }
+.article-figure figcaption strong { color: var(--ink); font-weight: 600; margin-right: 3px; }
 .article-figure figcaption a { color: inherit; text-underline-offset: 2px; }
 .figure-index::after { content: counter(article-figure); }
 .figure-image { display: block; padding: 16px; cursor: zoom-in; }
@@ -41,7 +41,7 @@ article { counter-reset: article-figure; }
   flex-wrap: wrap;
 }
 .benchmark-header { justify-content: space-between; gap: 12px; }
-.benchmark-header strong { font-size: 16px; font-weight: 550; letter-spacing: -.015em; }
+.benchmark-header strong { font-size: 16px; font-weight: 600; letter-spacing: -.015em; }
 .benchmark-unit, .benchmark-label { color: var(--muted); margin-top: 3px; }
 .benchmark-picker { position: relative; min-width: min(14em, 100%); max-width: 100%; }
 .benchmark-trigger::after {

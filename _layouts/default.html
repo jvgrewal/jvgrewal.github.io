@@ -23,7 +23,7 @@
     {% if math_notes.size > 0 %}data-math-styles="{{ '/assets/vendor/katex-0.19.1/katex.min.css' | relative_url }} {{ '/assets/css/math.css' | relative_url }}"{% endif %}{% if lead_paper.thumbnail %} data-cover="{{ lead_paper.thumbnail | relative_url | escape }}"{% endif %}></script>
   {% endif %}
   {% if content contains 'class="article-figure"' %}
-  <link rel="stylesheet" href="{{ '/assets/css/figures.css' | relative_url }}?v=solid-picker">
+  <link rel="stylesheet" href="{{ '/assets/css/figures.css' | relative_url }}?v=standard-weights">
   {% if content contains 'data-benchmark' %}
   <script src="{{ '/assets/js/figures.js' | relative_url }}?v=below-trigger" defer></script>
   {% endif %}
