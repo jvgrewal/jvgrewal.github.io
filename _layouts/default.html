@@ -17,8 +17,8 @@
   <script src="{{ '/assets/js/scroll.js' | relative_url }}?v=edge-snap-handoff" defer></script>
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v=date-first">
   {% assign math_notes = site.reading | where: 'math', true %}
-  {% assign reading_css = '/assets/css/reading.css?v=exact-width' | relative_url %}
-  {% assign reading_js = '/assets/js/reading.js?v=firm-ends' | relative_url %}
+  {% assign reading_css = '/assets/css/reading.css?v=touch-shelf' | relative_url %}
+  {% assign reading_js = '/assets/js/reading.js?v=touch-shelf' | relative_url %}
   {% if page.body_class == 'home' %}
   {% assign lead_paper = site.reading | where_exp: 'paper', 'paper.shelf_order != nil' | sort: 'shelf_order' | first %}
   <script defer src="{{ '/assets/js/warm-navigation.js' | relative_url }}" data-style="{{ reading_css }}" data-script="{{ reading_js }}"

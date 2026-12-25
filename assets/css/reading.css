@@ -15,6 +15,8 @@
   padding: 14px 8px 10px;
   scrollbar-width: none; -ms-overflow-style: none; overscroll-behavior-x: none;
 }
+/* reading.js moves the shelf under a finger; pages still scroll and zoom natively. */
+.is-enhanced .paper-shelf { touch-action: pan-y pinch-zoom; }
 .paper-shelf::-webkit-scrollbar { display: none; width: 0; height: 0; }
 .paper-row {
   --card-rest: 118px;
@@ -74,6 +76,12 @@
   .paper-position { margin-bottom: 10px; }
   .paper-row { --card-rest: 108px; --card-active: min(240px, calc(100vw - 112px)); gap: 8px; }
   .paper-note h1 { font-size: 23px; }
+}
+/* Long notes hold thousands of math elements. Skip the off-screen ones, or phones
+   reprocess all of them on every frame the covers move. */
+@media (max-width: 600px), (pointer: coarse) {
+  .paper-note article > :not(.math-display), .paper-note .katex-display { content-visibility: auto; contain-intrinsic-size: auto 90px; }
+  .paper-note .katex-display { contain-intrinsic-size: auto 48px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .paper-object, .paper-link:hover .paper-object, .paper-link:focus-visible .paper-object, .paper-link.is-selected .paper-object { transition: none; }

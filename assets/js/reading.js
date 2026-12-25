@@ -19,10 +19,15 @@
   const SETTLE_DELAY = 60;
   // Scrolling again mid-opening blends back into the scroll-driven sizes.
   const HANDOVER = {duration: 220, easing: 'cubic-bezier(.3,.2,.3,1)'};
+  // Touch: how far a flick carries (ms of travel at release speed), the slowest
+  // speed that still turns to the next paper (px/ms), and how firmly it lands.
+  const FLICK = {reach: 160, least: .25, soft: .009, firm: .02};
   let snapTimer = null;
-  let touching = false;
   let userScrolling = false;
-  let touchOrigin = null;
+  let drag = null;
+  let glide = null;
+  let spot = null; // Exact touch position; browsers may round scrollLeft.
+  let laidOutWidth = 0;
   let paperAnimations = [];
   let browsing = null;
   let heldKey = null;
@@ -119,7 +124,7 @@
     }
     const {selected, widths, rest, full, gap, middles, stops, sheets, bottoms, low, high} = browsing;
     const offset = shelf.scrollLeft;
-    const index = fractionalIndex(stops, offset);
+    const index = fractionalIndex(stops, spot ?? offset);
     const away = Math.min(1, Math.abs(index - selected));
     const peak = 1 - (1 - PASSING_SIZE) * away * away * (3 - 2 * away);
     const open = links.map((_, i) => {
@@ -137,7 +142,7 @@
     const lower = Math.floor(index);
     const upper = Math.min(lower + 1, links.length - 1);
     const focus = centers[lower] + (centers[upper] - centers[lower]) * (index - lower);
-    const beyond = offset - Math.max(stops[0], Math.min(stops[stops.length - 1], offset));
+    const beyond = spot !== null ? 0 : offset - Math.max(stops[0], Math.min(stops[stops.length - 1], offset));
     papers.forEach((paper, i) => {
       const {width, height} = sheets[i];
       const scale = (rest + open[i] * (full - rest) - widths[i] + width) / width;
@@ -190,7 +195,7 @@
     position.hidden = links.length < 2;
     let index = Math.max(0, links.findIndex(link => link.classList.contains('is-selected')));
     if (userScrolling && shelf && links.length > 1) {
-      index = fractionalIndex(browsing ? browsing.stops : links.map(centerPosition), shelf.scrollLeft);
+      index = fractionalIndex(browsing ? browsing.stops : links.map(centerPosition), spot ?? shelf.scrollLeft);
     }
     position.classList.toggle('is-tracking', userScrolling);
     position.style.setProperty('--position-size', `${100 / Math.max(1, links.length)}%`);
@@ -201,6 +206,7 @@
     if (snapTimer !== null) clearTimeout(snapTimer);
     snapTimer = null;
     userScrolling = false;
+    releaseShelf();
     const changed = !link.classList.contains('is-selected');
     const before = motion.matches ? null : snapshotPapers();
     resetPapers();
@@ -232,20 +238,69 @@
     if (before) animatePapers(before, OPENING);
   }
 
+  function nearestIndex(stops, offset) {
+    return stops.reduce((best, stop, i) => Math.abs(stop - offset) < Math.abs(stops[best] - offset) ? i : best, 0);
+  }
+
   function snapToNearest() {
     snapTimer = null;
-    if (!userScrolling || touching || document.hidden || !shelf) return;
-    const nearest = links.reduce((best, link) =>
-      Math.abs(centerPosition(link) - shelf.scrollLeft) < Math.abs(centerPosition(best) - shelf.scrollLeft) ? link : best
-    );
+    if (!userScrolling || drag || glide || document.hidden || !shelf) return;
     // Wheel/swipe browsing updates the URL without creating a history entry per card.
-    select(nearest, true, true);
+    select(links[nearestIndex(links.map(centerPosition), shelf.scrollLeft)], true, true);
+  }
+
+  // Hand the shelf back from touch to ordinary scrolling.
+  function releaseShelf() {
+    if (glide) cancelAnimationFrame(glide.frame);
+    glide = drag = spot = null;
+  }
+
+  // Move the shelf and resize its sheets in the same frame. Native touch scrolling
+  // runs ahead of scripts, so sheets sized from it trail the finger and shake.
+  function moveShelf(offset) {
+    const stops = browsing ? browsing.stops : links.map(centerPosition);
+    spot = Math.max(stops[0], Math.min(stops[stops.length - 1], offset));
+    shelf.scrollLeft = spot;
+    browsePapers();
+    updatePosition();
+  }
+
+  // Finish a swipe: carry its speed onto a paper, or open the nearest one.
+  function finishSwipe(velocity) {
+    const stops = browsing ? browsing.stops : links.map(centerPosition);
+    const from = spot ?? shelf.scrollLeft;
+    const direction = Math.abs(velocity) < FLICK.least ? 0 : Math.sign(velocity);
+    let index = nearestIndex(stops, from + (direction ? velocity * FLICK.reach : 0));
+    if (direction && (stops[index] - from) * direction < 1) {
+      const next = direction > 0 ? stops.findIndex(stop => stop > from + 1) : stops.findLastIndex(stop => stop < from - 1);
+      if (next >= 0) index = next;
+    }
+    const distance = stops[index] - from;
+    if (!direction || motion.matches || Math.abs(distance) < 8) {
+      select(links[index], true, true);
+      return;
+    }
+    const pull = Math.max(FLICK.soft, Math.min(FLICK.firm, velocity / distance));
+    const started = performance.now();
+    const step = now => {
+      const time = Math.max(0, now - started);
+      const left = (distance - (velocity - pull * distance) * time) * Math.exp(-pull * time);
+      if (left * direction < 8) {
+        // Let the opening movement take the last few pixels.
+        select(links[index], true, true);
+        return;
+      }
+      moveShelf(stops[index] - left);
+      glide.frame = requestAnimationFrame(step);
+    };
+    glide = {frame: requestAnimationFrame(step)};
   }
 
   function queueSnap() {
+    if (drag || glide) return;
     if (snapTimer !== null) clearTimeout(snapTimer);
     snapTimer = null;
-    if (userScrolling && !touching) snapTimer = setTimeout(snapToNearest, SETTLE_DELAY);
+    if (userScrolling) snapTimer = setTimeout(snapToNearest, SETTLE_DELAY);
     browsePapers();
     updatePosition();
   }
@@ -256,6 +311,8 @@
     if (snapTimer !== null) clearTimeout(snapTimer);
     snapTimer = null;
     userScrolling = false;
+    releaseShelf();
+    laidOutWidth = shelf.clientWidth;
     resetPapers();
     fitRail();
     updatePosition();
@@ -350,6 +407,7 @@
     // should trigger a new scroll-driven selection when they settle.
     shelf.addEventListener('wheel', event => {
       if (!event.ctrlKey && !event.metaKey && (event.shiftKey || Math.abs(event.deltaX) > Math.abs(event.deltaY))) {
+        releaseShelf();
         userScrolling = true;
         // At the ends, wheel input can interrupt centering without producing a
         // scroll event. Settle after the last input even if scrollLeft is clamped.
@@ -359,30 +417,71 @@
     shelf.addEventListener('scroll', queueSnap, {passive: true});
     shelf.addEventListener('touchstart', event => {
       stopKeyboard();
-      touching = true;
-      userScrolling = false;
-      const touch = event.touches[0];
-      touchOrigin = touch ? {x: touch.clientX, y: touch.clientY} : null;
       if (snapTimer !== null) clearTimeout(snapTimer);
       snapTimer = null;
+      if (glide) cancelAnimationFrame(glide.frame);
+      glide = null;
+      if (event.touches.length > 1) {
+        // Leave pinches to the browser.
+        const swiping = drag && userScrolling;
+        drag = null;
+        if (swiping) finishSwipe(0);
+        return;
+      }
+      const {clientX: x, clientY: y} = event.touches[0];
+      // Touching a moving shelf catches it where it is.
+      drag = {x, y, from: 0, axis: null, caught: userScrolling, trail: []};
     }, {passive: true});
     shelf.addEventListener('touchmove', event => {
-      const touch = event.touches[0];
-      if (!touchOrigin || !touch) return;
-      const x = Math.abs(touch.clientX - touchOrigin.x);
-      const y = Math.abs(touch.clientY - touchOrigin.y);
-      if (x > 3 && x > y) userScrolling = true;
-    }, {passive: true});
-    shelf.addEventListener('touchend', () => { touching = false; queueSnap(); }, {passive: true});
-    shelf.addEventListener('touchcancel', () => { touching = false; queueSnap(); }, {passive: true});
+      if (!drag || event.touches.length > 1) return;
+      const {clientX: x, clientY: y} = event.touches[0];
+      if (!drag.axis) {
+        const across = Math.abs(x - drag.x);
+        const down = Math.abs(y - drag.y);
+        if (Math.max(across, down) < 5) return;
+        drag.axis = across > down ? 'x' : 'y';
+        // Start from here, so recognizing the swipe does not make the shelf jump.
+        drag.x = x;
+        drag.from = spot ?? shelf.scrollLeft;
+      }
+      if (drag.axis !== 'x') return;
+      if (event.cancelable) event.preventDefault();
+      userScrolling = true;
+      const target = drag.from + drag.x - x;
+      moveShelf(target);
+      if (Math.abs(target - spot) > .01) {
+        // Reversing at an end responds at once instead of unwinding extra travel.
+        drag.x = x;
+        drag.from = spot;
+      }
+      const now = performance.now();
+      drag.trail = drag.trail.filter(point => now - point.at < 100);
+      drag.trail.push({x, at: now});
+    }, {passive: false});
+    const lift = event => {
+      if (!drag) return;
+      const {axis, caught, trail} = drag;
+      drag = null;
+      if (axis !== 'x' && !caught) return;
+      // Stopping the shelf must not also open whichever paper was touched.
+      if (event.type === 'touchend' && event.cancelable) event.preventDefault();
+      const first = trail[0];
+      const last = trail[trail.length - 1];
+      const moving = event.type === 'touchend' && trail.length > 1 && performance.now() - last.at < 50;
+      finishSwipe(moving ? (first.x - last.x) / Math.max(8, last.at - first.at) : 0);
+    };
+    shelf.addEventListener('touchend', lift, {passive: false});
+    shelf.addEventListener('touchcancel', lift, {passive: true});
   }
-  window.addEventListener('resize', layout);
+  // Phones also report a resize when their toolbars show or hide; only width matters.
+  window.addEventListener('resize', () => { if (shelf && shelf.clientWidth !== laidOutWidth) layout(); });
   window.addEventListener('pageshow', layout);
   document.addEventListener('visibilitychange', () => {
     stopKeyboard();
     if (snapTimer !== null) clearTimeout(snapTimer);
     snapTimer = null;
     userScrolling = false;
+    releaseShelf();
     if (document.hidden && shelf && links.length) {
       resetPapers();
       center(links.find(link => link.classList.contains('is-selected')) || links[0]);
