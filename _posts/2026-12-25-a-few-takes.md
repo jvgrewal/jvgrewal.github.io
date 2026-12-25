@@ -28,7 +28,7 @@ To me at least, it seems very clear that having an ego is horrible, both through
 
 However, that led me to believe that since pride is similar to ego, it also has the same polarity of horribleness. To take it further, since pride is bad, having confidence in your ability/work/yourself is just as horrible.
 
-Well surely if we look at the definitions of both, it will help clear up the misunderstanding!
+Well, surely if we look at the definitions of both, it will help clear up the misunderstanding!
 
 Supplied from Gemini (I don't know if this is Merriam-Webster but close enough):
 
@@ -40,7 +40,7 @@ Uhh...
 
 Starting the circular definition at pride, it can mean either a good or bad characteristic about a person. Then going from pride $$\rightarrow$$ ego, since ego "often means your sense of self-worth or pride, whether inflated or not", that means ego can be either good or bad (and its first definition, a sense of self, is neutral to begin with).
 
-Not only does this prove pride can be good, but so can ego!
+Not only does this prove pride can be good, but ego can be too!
 
 I wanted to talk about this to highlight how important it is to keep in mind the objective definition of a word, or syntactic constituent (syntactic sugar reference iykyk). If you were to understand ego only through some hyperspecific ideological lens, you might end up with biases about what ego actually means, along with adjacent concepts like pride.
 
@@ -58,9 +58,11 @@ Well actually, maybe they're not at fault and what we mean by "apologizing" need
 
 An incomplete apology is often sympathy without the empathy: they feel bad for you, but they haven't seen it from your side.
 
-Understanding the subtle yet measurable difference between sympathy and empathy is essential to meeting your/other people's emotional needs. Anybody can feel sympathy for you, but only a close circle can show empathy. Really seeing the situation from the victim's perspective is only possible for those who truly care about you as a person.
+Oftentimes, people may also subconsciously diminish what you're going through. I have had plenty of instances where I open up about something and the other person goes "me too", starting to talk about themselves instead. I understand that they're trying to relate, but that's them putting my situation into their frame of reference when in reality empathy is supposed to be the other way around.
 
-So take this and adjust what you expect from others. Don't blame someone for being sympathetic, rather surround yourself with people who can be empathetic towards you, and you can do the same for them.
+Understanding the subtle yet measurable difference between sympathy and empathy is essential to meeting your/other people's emotional needs. Anybody can feel sympathy for you, but only a close circle can show empathy. Really seeing the situation from your perspective is only possible for those who truly care about you as a person.
+
+So take this and adjust what you expect from others. Don't blame someone for being sympathetic. Rather, surround yourself with people who can be empathetic towards you, and you can do the same for them.
 
 ## Logic vs Emotion
 
@@ -72,7 +74,7 @@ Blindly following logic would tell you to give up, that the task at hand has dim
 
 Blindly following emotion would probably just make you feel miserable, like a complete and utter failure who can never succeed at that something.
 
-Yet in some cases, with both logic and emotion, you can push past these mental barriers and try again. Logic helps you step back and take an analytical approach to your emotions and find a way forward (like figuring out what to change this time). Emotion allows you to override the hilarious odds of success logic might throw at you, and belief pushes you to try again.
+Yet in some cases, with both logic and emotion, you can push past these mental barriers and try again. Logic helps you step back, take an analytical approach to your emotions, and find a way forward (like figuring out what to change this time). Emotion allows you to override the hilarious odds of success logic might throw at you, and belief pushes you to try again.
 
 Within said vague hypothetical, both logic and emotion can and must coexist for success, therefore proof by counterexample.
 
@@ -82,8 +84,8 @@ I am a sensitive person and [so is Lionel Messi](https://www.hola.com/us/celebri
 
 I sometimes stare out into the ether during long hours, noticing that I feel a certain way in that moment and wondering why. I have always liked to study my emotions as they make me aware of the state my body is in and the steps I might need to take to reach the roofline/increase efficiency for the task at hand.
 
-Since I was younger, I've noticed that people not only mistake their understanding of a topic but also often share a pattern in what they forget.
+Since I was younger, I've noticed that people not only overestimate how well they know a topic but also often share a pattern in what they forget.
 
-Turning that kind of observation on yourself is called metacognition, where you think about your own thinking (the term is usually credited to psychologist John Flavell in the 1970s). I thought it was pretty neat to finally put a name to something I do repeatedly in both my daily life and even in this mind dump by analyzing how I interact with the world.
+Turning that kind of observation on yourself is called metacognition, where you think about your own thinking (the term is usually credited to psychologist John Flavell in the 1970s). I thought it was pretty neat to finally put a name to something I do repeatedly in my daily life and even in this mind dump by analyzing how I interact with the world.
 
 I guess what connects all of these is looking closer at a word or a feeling instead of just taking it at face value.
