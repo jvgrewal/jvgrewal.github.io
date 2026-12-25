@@ -104,6 +104,9 @@ figcaption, .caption { font-size: 12px; color: var(--muted); }
 table { width: 100%; border-collapse: collapse; font-size: 14px; margin: 24px 0; display: block; overflow-x: auto; }
 th, td { text-align: left; border-bottom: 1px solid var(--line); padding: 10px 14px 10px 0; }
 th { font-weight: 600; }
+/* Every table fills the text column. On small phones, wide ones scroll instead. Chart data tables keep their own style. */
+table:not(.benchmark-data table) { font-variant-numeric: tabular-nums; }
+@media (min-width: 401px) { table:not(.benchmark-data table) { display: table; } }
 /* Keep benchmark medians and ranges together; narrow tables scroll within the article. */
 .benchmark-results td:not(:first-child) { white-space: nowrap; }
 math[display='block'] { overflow-x: auto; overflow-y: hidden; padding: 12px 0; }

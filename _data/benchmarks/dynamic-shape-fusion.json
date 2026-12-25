@@ -1,0 +1,63 @@
+{
+  "title": "Large head-split workloads on Blackwell",
+  "unit": "µs",
+  "metric": "Median time",
+  "precision": 1,
+  "table_precision": 1,
+  "category": "Workload",
+  "series": [
+    "Static, original",
+    "Dynamic, original",
+    "Dynamic, ours"
+  ],
+  "cases": [
+    {
+      "label": "2 × 2048 × 2048",
+      "max": 60,
+      "rows": [
+        {
+          "label": "Softmax",
+          "values": [
+            {
+              "value": 14.894
+            },
+            {
+              "value": 52.2
+            },
+            {
+              "value": 23.413
+            }
+          ]
+        },
+        {
+          "label": "LayerNorm",
+          "values": [
+            {
+              "value": 14.445
+            },
+            {
+              "value": 40.385
+            },
+            {
+              "value": 19.313
+            }
+          ]
+        },
+        {
+          "label": "RMSNorm",
+          "values": [
+            {
+              "value": 14.677
+            },
+            {
+              "value": 45.867
+            },
+            {
+              "value": 19.805
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

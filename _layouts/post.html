@@ -7,7 +7,7 @@ body_class: post
 {% if page.tags.size > 0 %}
 <ul class="post-tags" aria-label="Tags">
   {% for tag in page.tags %}
-    <li>{% if tag == "ml-systems" %}ML systems{% else %}{{ tag | replace: "-", " " | capitalize | escape }}{% endif %}</li>
+    <li>{% if tag == "ml-systems" %}ML systems{% elsif tag == "pytorch" %}PyTorch{% else %}{{ tag | replace: "-", " " | capitalize | escape }}{% endif %}</li>
   {% endfor %}
 </ul>
 {% endif %}
