@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Ego vs Pride, Sympathy vs Empathy, Logic vs Emotion, and Metacognition"
+title: "A Few Takes"
 date: 2026-12-25 02:35:53 -0500
 description: "Some end-of-2026 thoughts on ego, pride, sympathy, empathy, logic, emotion, and thinking about your own thinking."
 tags: []
@@ -42,13 +42,13 @@ Starting the circular definition at pride, it can mean either a good or bad char
 
 Not only does this prove pride can be good, but so can ego!
 
-I wanted to talk about this to highlight how important it is to keep in mind the objective definition of a word, or syntactic constituent (syntactic sugar reference iykyk). If you were to understand ego only through some hyperspecific ideological lens, you might end up with biases about what ego actually means, along with related concepts like pride.
+I wanted to talk about this to highlight how important it is to keep in mind the objective definition of a word, or syntactic constituent (syntactic sugar reference iykyk). If you were to understand ego only through some hyperspecific ideological lens, you might end up with biases about what ego actually means, along with adjacent concepts like pride.
 
 This topic came to mind when somebody asked me if something had "hurt my pride". Instinctively I was going to say no, as I considered pride to be negative (exposing my own biases), but on second thought I said yes because I realized that being prideful is essential for success. You *must* be confident/have pride/have ego to put yourself in a position to succeed. If you don't believe you're worth a great opportunity, you probably won't go after it in the first place.
 
 ## Sympathy vs Empathy
 
-Switching gears, have you ever experienced a half-assed apology? While it seems like the other person (or you) might truly repent their actions, it just feels like unapologetic remorse, and nothing is going to change.
+Switching gears, have you ever experienced an incomplete apology? While it seems like the other person (or you) might truly repent their actions, it just feels like unapologetic remorse, and nothing is going to change.
 
 Well actually, maybe they're not at fault and what we mean by "apologizing" needs to be more specific:
 
@@ -56,7 +56,7 @@ Well actually, maybe they're not at fault and what we mean by "apologizing" need
 
 **Empathy** is the ability to understand, be aware of, and vicariously share another person's feelings, thoughts, or perspective—seeing a situation from their frame of reference rather than your own.
 
-A half-assed apology is often sympathy without the empathy: they feel bad for you, but they haven't seen it from your side.
+An incomplete apology is often sympathy without the empathy: they feel bad for you, but they haven't seen it from your side.
 
 Understanding the subtle yet measurable difference between sympathy and empathy is essential to meeting your/other people's emotional needs. Anybody can feel sympathy for you, but only a close circle can show empathy. Really seeing the situation from the victim's perspective is only possible for those who truly care about you as a person.
 
