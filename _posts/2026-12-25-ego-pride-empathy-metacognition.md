@@ -3,7 +3,7 @@ layout: post
 title: "Ego vs Pride, Sympathy vs Empathy, Logic vs Emotion, and Metacognition"
 date: 2026-12-25 02:35:53 -0500
 description: "Some end-of-2026 thoughts on ego, pride, sympathy, empathy, logic, emotion, and thinking about your own thinking."
-tags: [reflections, psychology]
+tags: []
 published: true
 math: true
 ---
