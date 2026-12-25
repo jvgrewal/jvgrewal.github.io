@@ -74,9 +74,9 @@ Blindly following logic would tell you to give up, that the task at hand has dim
 
 Blindly following emotion would probably just make you feel miserable, like a complete and utter failure who can never succeed at that something.
 
-Yet in some cases, with both logic and emotion, you can push past these mental barriers and try again. Logic helps you step back, take an analytical approach to your emotions, and find a way forward (like figuring out what to change this time). Emotion allows you to override the hilarious odds of success logic might throw at you, and belief pushes you to try again.
+Yet in some cases, with both logic and emotion, you can push past these mental barriers and try again. Logic helps you step back, take an analytical approach to your emotions, and find a way forward (like figuring out what to change this iteration). Emotion allows you to override the hilarious odds of success logic might throw at you, and belief pushes you to try again.
 
-Within said vague hypothetical, both logic and emotion can and must coexist for success, therefore proof by counterexample.
+Within said vague hypothetical, both logic and emotion can and must coexist for success, ergo proof by counterexample.
 
 ## Metacognition
 
