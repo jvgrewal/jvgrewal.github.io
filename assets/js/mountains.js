@@ -60,9 +60,11 @@
 
   function measure() {
     const w = canvas.clientWidth, h = canvas.clientHeight;
-    view = null;
-    if (!w || !h) return;
+    if (!w || !h) { view = null; return; }
     const dpr = Math.min(devicePixelRatio, 2);
+    const ink = getComputedStyle(canvas).color;
+    // An initial ResizeObserver callback must not clear a freshly drawn frame.
+    if (view && view.w === w && view.h === h && view.dpr === dpr && view.ink === ink) return;
     canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
     const size = w < 520 ? 7.5 : Math.min(11, Math.max(9, h / 30));
     const cols = Math.ceil(w / (size * .60)), rows = Math.ceil(h / (size * .91));
@@ -70,7 +72,7 @@
       w, h, dpr, size, rows, dx: w / cols, dy: h / rows,
       span: Math.min(w, Math.max(1440, h * 5.5)), // width of one stretch
       pace: Math.max(.55, Math.min(1, w / 1100)), // gentler on narrow screens
-      ink: getComputedStyle(canvas).color,
+      ink,
       ridges: ranges.map(() => ({heights: new Map(), pieces: new Map()}))
     };
     drawn = '';
@@ -182,9 +184,11 @@
     last = performance.now();
     frame = requestAnimationFrame(step);
   }
+  // Paint the opening range as soon as the canvas is parsed.
+  measure();
   new ResizeObserver(() => { measure(); wake(); }).observe(canvas);
   new IntersectionObserver(entries => { shown = entries[entries.length - 1].isIntersecting; wake(); }).observe(canvas);
   document.addEventListener('visibilitychange', wake);
-  still.addEventListener('change', () => { if (still.matches) time = speed = 0; measure(); wake(); });
+  still.addEventListener('change', () => { if (still.matches) { time = speed = 0; if (view) draw(); } wake(); });
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { measure(); wake(); });
 })();
