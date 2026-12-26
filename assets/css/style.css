@@ -71,8 +71,13 @@ p { margin: 0 0 18px; }
 .home-bio img { display: block; width: 100%; }
 .home-bio figcaption { margin-top: 5px; }
 .home-bio figcaption a { color: inherit; }
-.profile-links { display: flex; align-items: center; gap: 6px; margin: 24px 0 0 -6px; }
+.profile-links { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin: 24px 0 0 -6px; }
 .profile-links a { display: grid; place-items: center; width: 32px; height: 32px; color: var(--profile-icon); }
+.profile-email { margin-left: auto; color: var(--profile-icon); font-size: 13px; white-space: nowrap; user-select: all; }
+@media (max-width: 360px) {
+  .profile-links { column-gap: 1px; }
+  .profile-email { font-size: 12px; }
+}
 .profile-links a:hover, .profile-links a:focus-visible { color: var(--ink); }
 .profile-links a:focus-visible { outline-offset: 1px; }
 ul.blog-posts { list-style: none; padding: 0; margin: 8px 0 28px; }

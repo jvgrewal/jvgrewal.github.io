@@ -490,3 +490,44 @@
   motion.addEventListener('change', () => { stopKeyboard(); layout(); });
   layout();
 })();
+
+// Measure only the active note, never the moving covers. A fixed estimate makes
+// a first jump to the end land short when the browser lays out the real text.
+(() => {
+  if (typeof ResizeObserver === 'undefined') return;
+  const compact = matchMedia('(max-width: 600px), (pointer: coarse)');
+  const widths = new WeakMap();
+  const articles = document.querySelectorAll('[data-paper-panel] article');
+
+  function measure(article, width) {
+    article.removeAttribute('data-measured');
+    if (!compact.matches || !width) return;
+    const blocks = article.querySelectorAll(':scope > :not(.math-display), .katex-display');
+    // Batch reads before writes. Intrinsic block sizes exclude padding and borders.
+    const heights = Array.from(blocks, block => {
+      const style = getComputedStyle(block);
+      return block.getBoundingClientRect().height - parseFloat(style.paddingTop)
+        - parseFloat(style.paddingBottom) - parseFloat(style.borderTopWidth)
+        - parseFloat(style.borderBottomWidth);
+    });
+    blocks.forEach((block, i) => {
+      block.style.containIntrinsicBlockSize = 'auto ' + Math.max(0, heights[i]) + 'px';
+    });
+    article.setAttribute('data-measured', '');
+  }
+
+  const observer = new ResizeObserver(entries => {
+    for (const {target, contentRect} of entries) {
+      const width = contentRect.width;
+      if (width === widths.get(target)) continue;
+      widths.set(target, width);
+      measure(target, width);
+    }
+  });
+  function refresh() {
+    for (const article of articles) measure(article, widths.get(article));
+  }
+  articles.forEach(article => observer.observe(article));
+  compact.addEventListener('change', refresh);
+  document.fonts?.addEventListener('loadingdone', refresh);
+})();
