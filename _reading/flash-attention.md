@@ -44,7 +44,7 @@ Kernel fusion is used to accelerate memory-bound operations, but since model tra
 3. Loads $$P$$ and $$V$$ from HBM, computes $$O = PV$$, and writes $$O$$ to HBM.
 4. Returns $$O$$.
 
-Avoiding reading/writing the attention matrix from/to HBM requires:
+Avoiding reads from and writes to HBM for the attention matrix requires:
 
 1. Computing the softmax reduction without holding the whole input in SRAM at once.
 2. Not storing the entire $$N \times N$$ attention matrix for the backward pass.

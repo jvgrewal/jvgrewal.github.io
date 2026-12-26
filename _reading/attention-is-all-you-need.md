@@ -55,7 +55,7 @@ $$
 
 The Transformer uses MHA in 3 ways:
 
-1. In encoder-decoder attention, the queries come from the preceding masked self-attention sublayer and the memory keys and values come from the output of the encoder. This allows every position in the decoder to attend over all positions in the input sequence.
+1. In encoder-decoder attention, the queries come from the preceding masked self-attention sublayer and the memory keys and values come from the output of the encoder. This allows every position in the decoder to attend to all positions in the input sequence.
 2. The encoder contains self-attention layers. Each position in the encoder can attend to all positions in the previous layer of the encoder.
 3. The decoder's self-attention uses a causal mask so that each position can only attend to itself and earlier positions. This preserves the autoregressive property, since the model shouldn't see future tokens when predicting the next one. The mask sets the entries strictly above the diagonal of the score matrix to $$-\infty$$ before the softmax, so those positions get zero attention weight.
 

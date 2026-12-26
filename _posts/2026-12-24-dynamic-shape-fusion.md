@@ -8,7 +8,7 @@ published: true
 math: true
 ---
 
-This past fall semester, I took advanced compilers (CSE 583) at UMich. For our research project, my group looked at why `torch.compile` often generates more GPU kernels for programs containing dynamic shapes than static shapes. We addressed this issue by changing TorchInductor, PyTorch's default compiler backend, in an effort to recover missed fusion opportunities. The full details about our approach and implementation can be found in [our paper](https://arxiv.org/abs/2612.35687) and [PyTorch fork](https://github.com/Joshveer/pytorch/tree/cse583/shape-relation-fusion), respectively.
+This past fall, I took Advanced Compilers (CSE 583) at UMich. For our research project, my group looked at why `torch.compile` often generates more GPU kernels for programs with dynamic shapes than for the same programs with static shapes. We addressed this issue by changing TorchInductor, PyTorch's default compiler backend, in an effort to recover missed fusion opportunities. You can find the details of our approach and implementation in [our paper](https://arxiv.org/abs/2612.35687) and [PyTorch fork](https://github.com/Joshveer/pytorch/tree/cse583/shape-relation-fusion), respectively.
 
 ## Why dynamic shapes block fusion
 
@@ -28,7 +28,7 @@ C \bmod H = 0 \quad\Rightarrow\quad H\left\lfloor \frac{C}{H} \right\rfloor = C
 $$
 {: .math-display}
 
-`tensor.view()` is only valid if H divides C. ShapeEnv tracks symbolic sizes and records that fact during tracing. Yet the scheduler only checks whether two formulas were written in the same manner. Since they weren't, it generated two kernels instead of one.
+`tensor.view()` is only valid if H divides C. ShapeEnv tracks symbolic sizes and records that fact during tracing. Yet the scheduler only checked whether the two expressions were structurally identical. Since they weren't, it generated two kernels instead of one.
 
 To find other similar cases, we compiled each workload with static and dynamic shapes to compare their generated kernels. Whenever the dynamic version had more kernels, we traced the extra ones back to the check that rejected the fusion. Our patches fell into four categories:
 
@@ -104,7 +104,7 @@ However, simply returning `a` would be wrong. Fold adds each value to +0, so an 
 
 The last category contains what the other three needed to work correctly. The compiler could reuse a simplification from before it learned a new shape fact, so now the caches are cleared whenever the facts change.
 
-Removing operations can also change more than the values. For example, if a concatenate is followed by a split, skipping both gives the same numbers but can change which tensors share memory. To address this, we [added checks](https://github.com/Joshveer/pytorch/commit/7d193ca6) that keep the original operations in those cases.
+Removing operations can also change more than the values. For example, if a concatenation is followed by a split, skipping both gives the same numbers but can change which tensors share memory. To address this, we [added checks](https://github.com/Joshveer/pytorch/commit/7d193ca6) that keep the original operations in those cases.
 
 ## Results
 

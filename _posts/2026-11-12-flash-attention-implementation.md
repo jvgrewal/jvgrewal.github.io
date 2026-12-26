@@ -12,7 +12,7 @@ After reading the FlashAttention paper and [writing this summary](https://joshve
 
 ## Standard attention
 
-I first started off with standard attention, where I use the queries, keys, and values to calculate the scaled logits, softmax probabilities, and output. Below is the code from stdattention.py:
+I started with standard attention, where I use the queries, keys, and values to calculate the scaled logits, softmax probabilities, and output. Below is the code from stdattention.py:
 
 ```python
 def stdattention(Q, K, V):
@@ -27,7 +27,7 @@ Here, S and P both have shape (N, N), while O has shape (N, d). Each row of P su
 
 ## Online softmax
 
-However, storing the full intermediate matrices quickly grows expensive as the sequence length increases. On the GPU, standard attention stores these intermediates in device memory but the whole matrix generally does not fit in small on-chip SRAM. So, as done in the paper, I need a running maximum and normalization sum that let me process scores incrementally. I started by writing a function for online softmax that returns probabilities:
+However, storing the full intermediate matrices quickly grows expensive as the sequence length increases. On the GPU, standard attention stores these intermediates in device memory, but the whole matrix generally does not fit in small on-chip SRAM. So, as done in the paper, I need a running maximum and normalization sum that let me process scores incrementally. I started by writing a function for online softmax that returns probabilities:
 
 ```python
 def onlinesoftmax(x, blockSize):
@@ -186,6 +186,6 @@ After verifying correctness, I benchmarked the implementations on my Mac’s 10-
 
 As you can see from the results, tiling usually helped my implementation: the tiled kernel had a lower median time than the untiled version in 15 of the 16 configurations. For 2,048 tokens with d = 64 and causal masking, the untiled kernel took 3.066 ms and the tiled version took 2.159 ms, a 1.42× speedup. However, explicit PyTorch attention took 1.548 ms, and PyTorch’s built-in scaled_dot_product_attention (SDPA) took 0.263 ms. SDPA was faster than both of my kernels in every tested configuration.
 
-So the implementation was successful at reproducing the forward mechanism, but there still remains a substantial performance gap as expected. Some further work I would be interested in doing includes adding optimizations to close the gap between my current MSL fused GPU kernel and PyTorch, along with introducing backward-pass recomputation as done in the paper.
+So the implementation was successful at reproducing the forward mechanism, but a substantial performance gap remains, as expected. I'd like to explore optimizations to close the gap between my current MSL fused GPU kernel and PyTorch. I'd also like to add backward-pass recomputation as in the paper.
 
 <p class="post-meta">Related: <a href="/reading/flash-attention/">My notes on FlashAttention</a></p>

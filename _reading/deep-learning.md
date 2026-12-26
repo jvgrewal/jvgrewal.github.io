@@ -477,7 +477,7 @@ k(u,v)=\exp\left(-\frac{\Vert u-v\Vert _2^2}{2\sigma^2}\right).
 $$
 {: .math-display}
 
-It approaches zero as the points become far apart. This acts like template matching: a training example can serve as a template that contributes to predictions for nearby inputs.
+It approaches zero as the points move farther apart. This acts like template matching: a training example can serve as a template that contributes to predictions for nearby inputs.
 
 Kernel methods can be expensive because evaluating the decision function involves the retained training examples, or support vectors. Their cost can grow linearly with the number of those examples. They do not inherently generalize poorly, but fixed similarity functions can limit how effectively they generalize away from the training data.
 

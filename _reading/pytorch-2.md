@@ -9,7 +9,7 @@ published: true
 last_modified_at: "2026-11-14"
 ---
 
-Introduces two extensions which implement torch.compile in PyTorch 2:
+The paper introduces two extensions that implement torch.compile in PyTorch 2:
 
 1. TorchDynamo: JIT compiler which enables graph compilation in PyTorch by dynamically modifying Python bytecode before execution while extracting sequences of PyTorch operations into an FX graph. An FX graph is a data structure representing operations and how their inputs/outputs connect.
 2. TorchInductor: The default compiler backend for TorchDynamo that translates PyTorch programs into Triton for GPUs and C++/OpenMP for CPUs.
@@ -24,11 +24,11 @@ It is easier to optimize in an FX graph because you can see the operations in th
 
 These approaches explore different ways to capture or represent computation:
 
-1. torch.jit.trace: Creates a TorchScript graph by running a function with example inputs and recording the tensor operations that happen. Limitation is that it records only the operations executed for the example inputs, so the graph may be wrong when new inputs require a different execution path.
-2. torch.jit.script: Similar to torch.jit.trace except it constructs a TorchScript graph by parsing the Python AST and performing static analysis. Limitation is that it only supports a subset of Python, so unsupported features can prevent compilation and require code changes.
+1. torch.jit.trace: Creates a TorchScript graph by running a function with example inputs and recording the tensor operations that happen. The limitation is that it records only the operations executed for the example inputs, so the graph may be wrong when new inputs require a different execution path.
+2. torch.jit.script: Similar to torch.jit.trace except it constructs a TorchScript graph by parsing the Python AST and performing static analysis. The limitation is that it only supports a subset of Python, so unsupported features can prevent compilation and require code changes.
 3. Lazy Tensors: Delays tensor computations so the system can collect them into a graph before executing them. The system hashes each accumulated graph to look for a cached compiled version. Python execution and graph capture still happen each iteration, even when compilation is reused. Limitations: 1) Extra CPU overhead 2) Delayed accelerator execution 3) Recompilation.
 4. torch.fx.symbolic_trace: Builds an FX graph by running a function with placeholder objects (Proxies) instead of real input tensors. Limitations: 1) Proxy has no input value so Python cannot use it to decide which branch to take 2) There can be Python behavior outside Proxy operations that happen during tracing but are not recorded.
-5. torch.onnx.export: Converts a PyTorch model into ONNX, a representation that other tools and runtimes can consume. In the pipeline described in the paper, it uses tracing or scripting for graph capture. Limitation is that ONNX export depends on successful graph capture and successful translation into ONNX.
+5. torch.onnx.export: Converts a PyTorch model into ONNX, a representation that other tools and runtimes can consume. In the pipeline described in the paper, it uses tracing or scripting for graph capture. The limitation is that ONNX export depends on successful graph capture and successful translation into ONNX.
 6. Graph Capture in JAX: Originally designed around compiler-friendly code while PyTorch began with flexible eager execution.
 
 **TorchDynamo**
@@ -55,7 +55,7 @@ Guards check whether the assumptions used to compile a function still hold so Dy
 
 TorchDynamo inlines function calls to capture larger graphs, rolling back and inserting a graph break if analysis fails. It specializes branches and unrolls loops when their behavior can be determined during analysis, using guards to ensure those assumptions remain valid. Branches that depend on tensor values run in Python through graph breaks. Dynamo also tracks variables captured by closures, optimizing away closures used entirely within the captured region and reconstructing those that escape it to preserve their behavior.
 
-To handle mutation/side effects it separates tensor computation from Python state updates while preserving the values each operation observes and the final visible state. Graph breaks let Python execute unsupported code, while continuation functions preserve the needed state and allow Dynamo to resume capture/compilation afterward.
+To handle mutations and side effects, Dynamo separates tensor computation from Python state updates while preserving the values each operation observes and the final visible state. Graph breaks let Python execute unsupported code, while continuation functions preserve the needed state and allow Dynamo to resume capture/compilation afterward.
 
 AOTAutograd makes the captured computation usable for training by generating graphs for both the forward and backward passes. It captures both passes, splits the graph, and then prepares the operations for compilation.
 
@@ -91,7 +91,7 @@ The system reduces the cost of reasoning about shapes by:
 2. Specializing dimensions equal to zero or one.
 3. Simplifying symbolic expressions and removing guards already implied by known facts.
 
-Unbacked symbolic integers come from data-dependent operations such as nonzero() or item() and lack hints during capture. Control flow requiring their values can cause graph breaks. It reduces unnecessary breaks by avoiding redundant tensor-property calculations, delaying unused calculations, and allowing users to specify bounds on these values.
+Unbacked symbolic integers come from data-dependent operations such as nonzero() or item() and lack hints during capture. Control flow requiring their values can cause graph breaks. Dynamo reduces unnecessary breaks by avoiding redundant tensor-property calculations, delaying unused calculations, and allowing users to specify bounds on these values.
 
 **Results**
 
